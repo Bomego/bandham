@@ -1,9 +1,9 @@
 {
-  "latestBuildNumber": 4,
-  "versionName": "1.1.0",
-  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.1.0/BANDHAM-release.apk",
+  "latestBuildNumber": 5,
+  "versionName": "1.1.1",
+  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.1.1/BANDHAM-release.apk",
   "portalUrl": "https://bomego.github.io/bandham/",
-  "notesMl": "പുതിയ International FinTech ഡിസൈൻ! Midnight Navy & Sapphire Blue തീം, സ്പ്ലിറ്റ് ബാലൻസ് കാർഡുകൾ, Quick Scan ബട്ടണുകൾ, എല്ലാ പേജുകളിലും പ്രൊഫഷണൽ ലുക്ക് എന്നിവ ഉൾപ്പെടുത്തി.",
-  "notesEn": "Brand-new International FinTech UI! Midnight Navy & Sapphire palette, contrast ledger cards, quick scan buttons, and refreshed screens across the entire app.",
+  "notesMl": "ഫോണിന്റെ സ്വന്തം ഡിഫോൾട്ട് ഫോണ്ട് വൃത്തിയായി ക്രമീകരിച്ചു, പോർട്രെയിറ്റ് മോഡിൽ BANDHAM പേര് പൂർണ്ണമായി കാണുന്ന തരത്തിൽ ഹെഡർ മെച്ചപ്പെടുത്തി.",
+  "notesEn": "Refined system font weights for cleaner readability and fixed portrait header so BANDHAM displays in full.",
   "forceUpdate": false
 }
