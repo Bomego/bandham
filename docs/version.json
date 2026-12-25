@@ -1,9 +1,9 @@
 {
-  "latestBuildNumber": 3,
-  "versionName": "1.0.2",
-  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.0.2/BANDHAM-release.apk",
+  "latestBuildNumber": 4,
+  "versionName": "1.1.0",
+  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.1.0/BANDHAM-release.apk",
   "portalUrl": "https://bomego.github.io/bandham/",
-  "notesMl": "1-ടാപ്പ് Google Drive / WhatsApp ബാക്കപ്പ്, ഇൻ-ആപ്പ് അപ്ഡേറ്റ് അലർട്ട്, ഉടമസ്ഥന്റെ വിവരങ്ങൾ ലൈസൻസിൽ സുരക്ഷിതമാക്കൽ എന്നിവ ഉൾപ്പെടുത്തി.",
-  "notesEn": "Includes 1-tap Drive/WhatsApp backup, in-app update alerts, and owner profile license verification.",
+  "notesMl": "പുതിയ International FinTech ഡിസൈൻ! Midnight Navy & Sapphire Blue തീം, സ്പ്ലിറ്റ് ബാലൻസ് കാർഡുകൾ, Quick Scan ബട്ടണുകൾ, എല്ലാ പേജുകളിലും പ്രൊഫഷണൽ ലുക്ക് എന്നിവ ഉൾപ്പെടുത്തി.",
+  "notesEn": "Brand-new International FinTech UI! Midnight Navy & Sapphire palette, contrast ledger cards, quick scan buttons, and refreshed screens across the entire app.",
   "forceUpdate": false
 }
