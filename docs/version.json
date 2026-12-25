@@ -1,0 +1,9 @@
+{
+  "latestBuildNumber": 2,
+  "versionName": "1.0.1",
+  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.0.1/BANDHAM-release.apk",
+  "portalUrl": "https://bomego.github.io/bandham/",
+  "notesMl": "1-ടാപ്പ് Google Drive / WhatsApp ബാക്കപ്പ്, Downloads ഓട്ടോ-ബാക്കപ്പ്, ഇൻ-ആപ്പ് അപ്ഡേറ്റ് അലർട്ട് എന്നിവ ഉൾപ്പെടുത്തി.",
+  "notesEn": "Added 1-tap Google Drive / WhatsApp backup share, Downloads auto-backup, and in-app update notifications.",
+  "forceUpdate": false
+}
