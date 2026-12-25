@@ -20,40 +20,41 @@
   <link rel="icon" type="image/png" href="assets/bandham-logo.png" />
   <style>
     :root {
-      --maroon: #6e1423;
-      --maroon-dark: #4f0d18;
-      --gold: #d9b673;
-      --gold-deep: #b88930;
-      --cream: #fdf8ee;
+      --navy: #0f172a;
+      --navy-deep: #0b132b;
+      --sapphire: #1d4ed8;
+      --sapphire-bright: #2563eb;
+      --sapphire-soft: #eff6ff;
+      --mint: #059669;
+      --mint-bg: #ecfdf5;
+      --mint-border: #a7f3d0;
+      --cream: #f2f5fa;
       --card: #ffffff;
-      --ink: #24191c;
-      --muted: #665659;
-      --green: #146c43;
-      --green-bg: #edf9f2;
-      --blue: #1558b0;
-      --border: #ead9b7;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Noto Sans Malayalam", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
       background: var(--cream);
       color: var(--ink);
       line-height: 1.65;
     }
 
-    a { color: var(--maroon); }
+    a { color: var(--sapphire); }
 
     .topbar {
-      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
-      color: #fff8ea;
-      border-bottom: 3px solid var(--gold);
+      background: #ffffff;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 4px 18px rgba(79, 13, 24, 0.22);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     }
 
     .topbar-inner {
@@ -74,47 +75,52 @@
     }
 
     .brand img {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      background: #fff;
+      background: #f8fafc;
       padding: 2px;
-      border: 1.5px solid var(--gold);
+      border: 1.5px solid #cbd5e1;
       object-fit: cover;
     }
 
     .brand-title {
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.4px;
+      color: var(--navy);
       margin: 0;
       line-height: 1.2;
     }
 
     .brand-sub {
       font-size: 0.78rem;
-      color: #f6dfad;
+      color: var(--muted);
       margin: 0;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .nav-actions a {
+      color: var(--navy) !important;
     }
 
     .lang-btn {
-      background: rgba(255, 248, 234, 0.14);
-      color: #fff8ea;
-      border: 1px solid var(--gold);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-weight: 700;
-      font-size: 0.85rem;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-weight: 600;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
-    .lang-btn:hover { background: rgba(255, 248, 234, 0.25); }
+    .lang-btn:hover { background: var(--sapphire); }
 
     .container {
       max-width: 980px;
@@ -123,11 +129,11 @@
     }
 
     .hero {
-      background: linear-gradient(160deg, #ffffff 0%, #fff8eb 100%);
-      border: 1.5px solid var(--gold);
+      background: #ffffff;
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 28px 24px;
-      box-shadow: 0 12px 32px rgba(110, 20, 35, 0.08);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
       display: grid;
       grid-template-columns: 1.35fr 0.9fr;
       gap: 24px;
@@ -142,18 +148,18 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid #b8e4c9;
+      background: var(--mint-bg);
+      color: var(--mint);
+      border: 1px solid var(--mint-border);
       border-radius: 999px;
       padding: 4px 12px;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 10px;
     }
 
     h1 {
-      color: var(--maroon);
+      color: var(--navy);
       font-size: 1.85rem;
       line-height: 1.28;
       margin: 4px 0 12px;
@@ -173,9 +179,9 @@
     }
 
     .badge {
-      background: #fff4dd;
-      border: 1px solid #e6c989;
-      color: #5c3c09;
+      background: var(--sapphire-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--sapphire);
       border-radius: 8px;
       padding: 5px 10px;
       font-size: 0.82rem;
@@ -194,16 +200,16 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      background: linear-gradient(135deg, var(--sapphire), var(--sapphire-bright));
       color: #fff;
       text-decoration: none;
       border: none;
       border-radius: 12px;
       padding: 13px 22px;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(110, 20, 35, 0.25);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
     }
 
     .btn-primary:hover { filter: brightness(1.06); }
@@ -214,43 +220,57 @@
       justify-content: center;
       gap: 8px;
       background: #fff;
-      color: var(--maroon);
+      color: var(--navy);
       text-decoration: none;
-      border: 1.5px solid var(--maroon);
+      border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       padding: 11px 18px;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .hero-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
+      border: 1px solid #1e40af;
+      border-radius: 18px;
+      padding: 20px 18px;
       text-align: center;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(30, 58, 138, 0.24);
     }
 
     .hero-box img {
-      width: 108px;
-      height: 108px;
+      width: 100px;
+      height: 100px;
       border-radius: 22px;
-      border: 2px solid var(--gold);
+      background: #ffffff;
+      padding: 3px;
+      border: 2px solid rgba(147, 197, 253, 0.65);
       margin-bottom: 10px;
     }
 
     .price-tag {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--maroon);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #ffffff;
       margin: 4px 0;
     }
 
-    .meta-mini {
+    .hero-box .meta-mini {
       font-size: 0.84rem;
-      color: var(--muted);
+      color: #dbeafe;
       margin: 4px 0;
+    }
+
+    .hero-box .meta-mini a,
+    .hero-box .meta-mini code {
+      color: #93c5fd;
+    }
+
+    .hero-box hr {
+      border: none !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
     }
 
     .section {
@@ -259,15 +279,15 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px 22px;
-      box-shadow: 0 4px 16px rgba(36, 25, 28, 0.04);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
     .section h2 {
-      color: var(--maroon);
-      font-size: 1.3rem;
+      color: var(--navy);
+      font-size: 1.28rem;
       margin: 0 0 14px;
       padding-bottom: 8px;
-      border-bottom: 1.5px solid #f2e5cb;
+      border-bottom: 1.5px solid #eef2f7;
     }
 
     .grid-3 {
@@ -287,15 +307,15 @@
     }
 
     .feature-card {
-      background: #fffcf5;
-      border: 1px solid #efe0c1;
+      background: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 15px;
     }
 
     .feature-card h3 {
       margin: 0 0 6px;
-      color: var(--maroon);
+      color: var(--navy);
       font-size: 1rem;
     }
 
@@ -306,8 +326,8 @@
     }
 
     .verify-box {
-      background: #f8fbf9;
-      border: 1px solid #cce6d5;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
       border-radius: 14px;
       padding: 16px;
       font-size: 0.92rem;
@@ -319,7 +339,7 @@
       justify-content: space-between;
       gap: 10px;
       background: #fff;
-      border: 1px solid #d9e6dd;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       margin: 8px 0 12px;
@@ -330,17 +350,17 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.82rem;
       word-break: break-all;
-      color: #1c3b2a;
+      color: var(--navy);
     }
 
     .copy-btn {
-      background: var(--green);
+      background: var(--mint);
       color: #fff;
       border: none;
       border-radius: 8px;
       padding: 6px 12px;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -353,8 +373,8 @@
       display: flex;
       gap: 14px;
       align-items: flex-start;
-      background: #fffcf6;
-      border: 1px solid #f0e1c2;
+      background: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
     }
@@ -364,12 +384,12 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: var(--maroon);
+      background: var(--sapphire);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 0.92rem;
     }
 
@@ -387,8 +407,8 @@
 
     .note-box {
       margin-top: 14px;
-      background: #fff7e4;
-      border-left: 4px solid var(--gold-deep);
+      background: var(--sapphire-soft);
+      border-left: 4px solid var(--sapphire);
       border-radius: 8px;
       padding: 12px 14px;
       font-size: 0.9rem;
@@ -406,7 +426,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 10, 14, 0.56);
+      background: rgba(15, 23, 42, 0.56);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -416,17 +436,17 @@
 
     .modal-card {
       background: #fff;
-      border: 2px solid var(--gold);
+      border: 1.5px solid var(--sapphire);
       border-radius: 18px;
       max-width: 480px;
       width: 100%;
       padding: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
     }
 
     .modal-card h3 {
       margin-top: 0;
-      color: var(--maroon);
+      color: var(--navy);
     }
   </style>
 </head>
@@ -441,7 +461,7 @@
         </div>
       </div>
       <div class="nav-actions">
-        <a href="privacy.html" style="color:#fff8ea; font-size:0.88rem; text-decoration:none; font-weight:600;" data-ml="സ്വകാര്യതാ നയം" data-en="Privacy Policy">സ്വകാര്യതാ നയം</a>
+        <a href="privacy.html" style="font-size:0.88rem; text-decoration:none; font-weight:600;" data-ml="സ്വകാര്യതാ നയം" data-en="Privacy Policy">സ്വകാര്യതാ നയം</a>
         <button id="langToggle" class="lang-btn" type="button">English</button>
       </div>
     </div>
