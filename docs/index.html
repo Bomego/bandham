@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BANDHAM (ബന്ധം) — Official App Download &amp; License Portal | BOMEGO</title>
+  <meta name="description" content="Official BANDHAM (ബന്ധം) Family Support Network Android app by BOMEGO. Scan handwritten wedding &amp; kuri gift books with AI, track returned gifts, and verify official APK checksum." />
+  <link rel="icon" type="image/png" href="assets/bandham-logo.png" />
+  <style>
+    :root {
+      --maroon: #6e1423;
+      --maroon-dark: #4f0d18;
+      --gold: #d9b673;
+      --gold-deep: #b88930;
+      --cream: #fdf8ee;
+      --card: #ffffff;
+      --ink: #24191c;
+      --muted: #665659;
+      --green: #146c43;
+      --green-bg: #edf9f2;
+      --blue: #1558b0;
+      --border: #ead9b7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Malayalam", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: var(--maroon); }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff8ea;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 18px rgba(79, 13, 24, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 2px;
+      border: 1.5px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #f6dfad;
+      margin: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      background: rgba(255, 248, 234, 0.14);
+      color: #fff8ea;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover { background: rgba(255, 248, 234, 0.25); }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, #ffffff 0%, #fff8eb 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(110, 20, 35, 0.08);
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding: 22px 18px; }
+    }
+
+    .official-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid #b8e4c9;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: var(--maroon);
+      font-size: 1.85rem;
+      line-height: 1.28;
+      margin: 4px 0 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0 0 18px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      background: #fff4dd;
+      border: 1px solid #e6c989;
+      color: #5c3c09;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(110, 20, 35, 0.25);
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--maroon);
+      text-decoration: none;
+      border: 1.5px solid var(--maroon);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .hero-box img {
+      width: 108px;
+      height: 108px;
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--maroon);
+      margin: 4px 0;
+    }
+
+    .meta-mini {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 4px 0;
+    }
+
+    .section {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: 0 4px 16px rgba(36, 25, 28, 0.04);
+    }
+
+    .section h2 {
+      color: var(--maroon);
+      font-size: 1.3rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #f2e5cb;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .feature-card {
+      background: #fffcf5;
+      border: 1px solid #efe0c1;
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 6px;
+      color: var(--maroon);
+      font-size: 1rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .verify-box {
+      background: #f8fbf9;
+      border: 1px solid #cce6d5;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.92rem;
+    }
+
+    .hash-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #d9e6dd;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .hash-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+      color: #1c3b2a;
+    }
+
+    .copy-btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fffcf6;
+      border: 1px solid #f0e1c2;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .step-body h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .note-box {
+      margin-top: 14px;
+      background: #fff7e4;
+      border-left: 4px solid var(--gold-deep);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 10, 14, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-card h3 {
+      margin-top: 0;
+      color: var(--maroon);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/bandham-logo.png" alt="BANDHAM Logo" />
+        <div>
+          <p class="brand-title">BANDHAM • ബന്ധം</p>
+          <p class="brand-sub">Family Support Network • Official Portal by BOMEGO</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="privacy.html" style="color:#fff8ea; font-size:0.88rem; text-decoration:none; font-weight:600;" data-ml="സ്വകാര്യതാ നയം" data-en="Privacy Policy">സ്വകാര്യതാ നയം</a>
+        <button id="langToggle" class="lang-btn" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="official-pill">✓ <span data-ml="BOMEGO ഔദ്യോഗിക റിലീസ് • v1.0.0" data-en="Official Release by BOMEGO • v1.0.0">BOMEGO ഔദ്യോഗിക റിലീസ് • v1.0.0</span></div>
+        <h1 data-ml="കല്യാണക്കണക്കും സ്നേഹസമ്മാനങ്ങളും ഇനി കൈയിലൊതുക്കാം" data-en="Your Family Gift &amp; Kuri Ledger, Scanned &amp; Safe">കല്യാണക്കണക്കും സ്നേഹസമ്മാനങ്ങളും ഇനി കൈയിലൊതുക്കാം</h1>
+        <p class="lead" data-ml="പേപ്പർ ബുക്കിൽ മലയാളത്തിലോ ഇംഗ്ലീഷിലോ എഴുതിയ സംഭാവന കണക്കുകളും ക്ഷണക്കത്തുകളും AI സ്കാനർ വഴി നിമിഷനേരത്തിൽ ഫോണിലേക്ക് മാറ്റാം. 3 ദിവസം സൗജന്യമായി പരീക്ഷിച്ച് നോക്കിയ ശേഷം മാത്രം ലൈസൻസ് എടുക്കാം." data-en="Digitize handwritten Malayalam and English gift notebooks and wedding invitations in seconds using AI. Try free for 3 days before activating your lifetime single-device license.">
+          പേപ്പർ ബുക്കിൽ മലയാളത്തിലോ ഇംഗ്ലീഷിലോ എഴുതിയ സംഭാവന കണക്കുകളും ക്ഷണക്കത്തുകളും AI സ്കാനർ വഴി നിമിഷനേരത്തിൽ ഫോണിലേക്ക് മാറ്റാം. 3 ദിവസം സൗജന്യമായി പരീക്ഷിച്ച് നോക്കിയ ശേഷം മാത്രം ലൈസൻസ് എടുക്കാം.
+        </p>
+
+        <div class="badges">
+          <span class="badge" data-ml="🎁 3 ദിവസത്തെ സൗജന്യ ട്രയൽ" data-en="🎁 3-Day Free Trial">🎁 3 ദിവസത്തെ സൗജന്യ ട്രയൽ</span>
+          <span class="badge" data-ml="🔒 വിവരങ്ങൾ നിങ്ങളുടെ ഫോണിൽ മാത്രം" data-en="🔒 Private Local-First Storage">🔒 വിവരങ്ങൾ നിങ്ങളുടെ ഫോണിൽ മാത്രം</span>
+          <span class="badge" data-ml="☁️ സ്വന്തം Google Drive ബാക്കപ്പ്" data-en="☁️ Private Google Drive Backup">☁️ സ്വന്തം Google Drive ബാക്കപ്പ്</span>
+        </div>
+
+        <div class="cta-row">
+          <button id="downloadBtn" class="btn-primary" type="button">
+            ⬇ <span data-ml="ഔദ്യോഗിക APK ഡൗൺലോഡ് (59.1 MB)" data-en="Download Official APK (59.1 MB)">ഔദ്യോഗിക APK ഡൗൺലോഡ് (59.1 MB)</span>
+          </button>
+          <a href="#buy" class="btn-secondary" data-ml="₹650 പെയ്മെന്റ് &amp; ആക്ടിവേഷൻ" data-en="₹650 Payment &amp; Activation">₹650 പെയ്മെന്റ് &amp; ആക്ടിവേഷൻ</a>
+        </div>
+      </div>
+
+      <aside class="hero-box">
+        <img src="assets/bandham-logo.png" alt="BANDHAM Icon" />
+        <div class="meta-mini" data-ml="ആജീവനാന്ത 1-ഫോൺ ലൈസൻസ്" data-en="Single-Device License Fee">ആജീവനാന്ത 1-ഫോൺ ലൈസൻസ്</div>
+        <div class="price-tag">₹650</div>
+        <div class="meta-mini" data-ml="3 ദിവസത്തെ സൗജന്യ ട്രയലിന് ശേഷം" data-en="After your 3-day free trial">3 ദിവസത്തെ സൗജന്യ ട്രയലിന് ശേഷം</div>
+        <hr style="border:none; border-top:1px solid #f0e2c6; margin:12px 0;" />
+        <div class="meta-mini"><strong>Package:</strong> <code>com.bomego.bandham</code></div>
+        <div class="meta-mini"><strong>Version:</strong> 1.0.0 (Build 1) • Android</div>
+        <div class="meta-mini"><strong>Support:</strong> <a href="mailto:thebomego@gmail.com">thebomego@gmail.com</a></div>
+      </aside>
+    </section>
+
+    <!-- Trust & Verification -->
+    <section class="section" id="verify">
+      <h2 data-ml="1. വിശ്വാസ്യതയും സുരക്ഷാ പരിശോധനയും (Verify Genuine App)" data-en="1. Genuine App Verification &amp; Privacy Guarantee">1. വിശ്വാസ്യതയും സുരക്ഷാ പരിശോധനയും (Verify Genuine App)</h2>
+      <div class="verify-box">
+        <p style="margin-top:0;" data-ml="WhatsApp വഴി ലഭിക്കുന്ന അജ്ഞാത ഫയലുകൾക്ക് പകരം, BOMEGO-യുടെ ഔദ്യോഗിക release key കൊണ്ട് sign ചെയ്ത ആപ്പ് മാത്രമാണ് ഇവിടെ നൽകുന്നത്:" data-en="Unlike unverified forwarded files, every official BANDHAM APK is digitally signed with BOMEGO's private release keystore and matches these exact fingerprints:">
+          WhatsApp വഴി ലഭിക്കുന്ന അജ്ഞാത ഫയലുകൾക്ക് പകരം, BOMEGO-യുടെ ഔദ്യോഗിക release key കൊണ്ട് sign ചെയ്ത ആപ്പ് മാത്രമാണ് ഇവിടെ നൽകുന്നത്:
+        </p>
+
+        <strong data-ml="Release APK SHA-256 ചെക്ക്സം:" data-en="Release APK SHA-256 Checksum:">Release APK SHA-256 ചെക്ക്സം:</strong>
+        <div class="hash-row">
+          <code class="hash-code" id="sha256Text">3AF9C4B242E40F6EF70794F65A89BCDE74CAB7CBDD6EE90F1D4BD69E10EAE490</code>
+          <button class="copy-btn" type="button" onclick="copyText('sha256Text', this)" data-ml="കോപ്പി" data-en="Copy">കോപ്പി</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <strong>Signing Certificate (SHA-1):</strong><br />
+            <code class="hash-code">2D:37:66:3D:0A:15:37:62:E5:CF:09:6E:E9:84:20:20:2F:68:6C:74</code>
+          </div>
+          <div>
+            <strong data-ml="ആപ്പ് ഉപയോഗിക്കുന്ന അനുമതികൾ മാത്രം:" data-en="Minimal Permissions Only:">ആപ്പ് ഉപയോഗിക്കുന്ന അനുമതികൾ മാത്രം:</strong><br />
+            <span data-ml="Camera (സ്കാനിംഗിന്), Internet (AI &amp; ലൈസൻസ്), Biometric Lock, Notifications. Contacts, SMS, Call Logs എന്നിവ ഒരിക്കലും വായിക്കില്ല." data-en="Camera, Internet, Biometric Lock, Notifications only. Never reads Contacts, SMS, or Call Logs.">
+              Camera (സ്കാനിംഗിന്), Internet (AI &amp; ലൈസൻസ്), Biometric Lock, Notifications. Contacts, SMS, Call Logs എന്നിവ ഒരിക്കലും വായിക്കില്ല.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+      <h2 data-ml="2. BANDHAM (ബന്ധം) പ്രധാന സവിശേഷതകൾ" data-en="2. Key Features Built for Families">2. BANDHAM (ബന്ധം) പ്രധാന സവിശേഷതകൾ</h2>
+      <div class="grid-3">
+        <div class="feature-card">
+          <h3 data-ml="📖 AI ബുക്ക് &amp; കാർഡ് സ്കാനർ" data-en="📖 AI Book &amp; Invitation Scan">📖 AI ബുക്ക് &amp; കാർഡ് സ്കാനർ</h3>
+          <p data-ml="മലയാളം, ഇംഗ്ലീഷ് കൈയക്ഷരങ്ങൾ സ്കാൻ ചെയ്ത് Page No., Sl. No., പേര്, വിലാസം, തുക എന്നിവ ലിസ്റ്റാക്കുന്നു." data-en="Extracts Page No., Sl. No., Name, Address &amp; Amount from handwritten Malayalam/English books.">
+            മലയാളം, ഇംഗ്ലീഷ് കൈയക്ഷരങ്ങൾ സ്കാൻ ചെയ്ത് Page No., Sl. No., പേര്, വിലാസം, തുക എന്നിവ ലിസ്റ്റാക്കുന്നു.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3 data-ml="🟢🔵 കൃത്യമായ കളർ തിരിച്ചറിയൽ" data-en="🟢🔵 Clear Return Tracking">🟢🔵 കൃത്യമായ കളർ തിരിച്ചറിയൽ</h3>
+          <p data-ml="തിരികെ നൽകിയവർ പച്ച നിറത്തിലും, പുതുതായി അങ്ങോട്ട് നൽകിയവർ നീല നിറത്തിലും അധിക തുക അടക്കം കാണാം." data-en="Returned contributors appear in Green and newly gifted contacts in Blue with exact differences.">
+            തിരികെ നൽകിയവർ പച്ച നിറത്തിലും, പുതുതായി അങ്ങോട്ട് നൽകിയവർ നീല നിറത്തിലും അധിക തുക അടക്കം കാണാം.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3 data-ml="🔍 ഫോട്ടോ ഹൈലൈറ്റ് &amp; Dual View" data-en="🔍 Dual Photo &amp; Name Highlight">🔍 ഫോട്ടോ ഹൈലൈറ്റ് &amp; Dual View</h3>
+          <p data-ml="വാങ്ങിയതും തിരികെ കൊടുത്തതുമായ ബുക്ക് പേജുകൾ ഒരേ സമയം കാണാനും പേര് ഓട്ടോ-ഹൈലൈറ്റ് ചെയ്യാനും കഴിയും." data-en="View both received and returned ledger pages side-by-side with automatic yellow name highlighting.">
+            വാങ്ങിയതും തിരികെ കൊടുത്തതുമായ ബുക്ക് പേജുകൾ ഒരേ സമയം കാണാനും പേര് ഓട്ടോ-ഹൈലൈറ്റ് ചെയ്യാനും കഴിയും.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safe Install Guide -->
+    <section class="section" id="install">
+      <h2 data-ml="3. Play Store ഇല്ലാതെ സുരക്ഷിതമായി ഇൻസ്റ്റാൾ ചെയ്യുന്ന വിധം" data-en="3. How to Install Safely Outside Google Play">3. Play Store ഇല്ലാതെ സുരക്ഷിതമായി ഇൻസ്റ്റാൾ ചെയ്യുന്ന വിധം</h2>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3 data-ml="ഔദ്യോഗിക APK ഡൗൺലോഡ് ചെയ്യുക" data-en="Download the Official APK">ഔദ്യോഗിക APK ഡൗൺലോഡ് ചെയ്യുക</h3>
+            <p data-ml="മുകളിലെ 'ഔദ്യോഗിക APK ഡൗൺലോഡ്' ബട്ടൺ അമർത്തുക. Chrome 'File might be harmful' എന്ന് പൊതുവായ ഒരു മുന്നറിയിപ്പ് കാണിച്ചാൽ 'Download anyway' അമർത്തുക (എല്ലാ direct APK ഡൗൺലോഡുകൾക്കും Android ഇത് കാണിക്കാറുണ്ട്)." data-en="Tap the Download button above. If Chrome shows the standard 'File might be harmful' notice for direct APKs, tap 'Download anyway'.">
+              മുകളിലെ 'ഔദ്യോഗിക APK ഡൗൺലോഡ്' ബട്ടൺ അമർത്തുക. Chrome 'File might be harmful' എന്ന് പൊതുവായ ഒരു മുന്നറിയിപ്പ് കാണിച്ചാൽ 'Download anyway' അമർത്തുക (എല്ലാ direct APK ഡൗൺലോഡുകൾക്കും Android ഇത് കാണിക്കാറുണ്ട്).
+            </p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3 data-ml="'Install unknown apps' ഒരിക്കൽ അനുവദിക്കുക" data-en="Allow Chrome 'Install unknown apps' Once"> 'Install unknown apps' ഒരിക്കൽ അനുവദിക്കുക</h3>
+            <p data-ml="ഡൗൺലോഡ് പൂർത്തിയായ ഫയലിൽ തൊടുമ്പോൾ Settings-ൽ നിന്നും Chrome-ന് 'Allow from this source' ഓൺ ചെയ്യാൻ ചോദിക്കും. അത് ഓൺ ചെയ്ത് Back അടിച്ചാൽ 'BANDHAM' ഇൻസ്റ്റാൾ സ്ക്രീൻ വരും." data-en="Tap the downloaded APK, enable 'Allow from this source' for your browser when prompted, then press Back to install BANDHAM.">
+              ഡൗൺലോഡ് പൂർത്തിയായ ഫയലിൽ തൊടുമ്പോൾ Settings-ൽ നിന്നും Chrome-ന് 'Allow from this source' ഓൺ ചെയ്യാൻ ചോദിക്കും. അത് ഓൺ ചെയ്ത് Back അടിച്ചാൽ 'BANDHAM' ഇൻസ്റ്റാൾ സ്ക്രീൻ വരും.
+            </p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3 data-ml="Play Protect ചെക്ക് പൂർത്തിയാക്കുക" data-en="Complete Google Play Protect Check">Play Protect ചെക്ക് പൂർത്തിയാക്കുക</h3>
+            <p data-ml="ചില ഫോണുകളിൽ Google Play Protect 'Scan app' എന്നോ 'More details → Install anyway' എന്നോ കാണിച്ചേക്കാം. BANDHAM (BOMEGO) ആയതിനാൽ ധൈര്യമായി Scan / Install ചെയ്യാം." data-en="If Play Protect prompts to scan the direct release, tap 'Scan app' or 'More details → Install anyway'.">
+              ചില ഫോണുകളിൽ Google Play Protect 'Scan app' എന്നോ 'More details → Install anyway' എന്നോ കാണിച്ചേക്കാം. BANDHAM (BOMEGO) ആയതിനാൽ ധൈര്യമായി Scan / Install ചെയ്യാം.
+            </p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3 data-ml="3 ദിവസം സൗജന്യമായി ഉപയോഗിച്ച് നോക്കൂ!" data-en="Test Everything Free for 3 Days">3 ദിവസം സൗജന്യമായി ഉപയോഗിച്ച് നോക്കൂ!</h3>
+            <p data-ml="ആപ്പ് തുറന്ന് ബുക്കുകൾ സ്കാൻ ചെയ്ത് പൂർണ്ണ തൃപ്തി വന്നതിന് ശേഷം മാത്രം ₹650 ലൈസൻസ് വാങ്ങിയാൽ മതി." data-en="Open BANDHAM, test scanning and backup features for 3 days, and upgrade only when satisfied.">
+              ആപ്പ് തുറന്ന് ബുക്കുകൾ സ്കാൻ ചെയ്ത് പൂർണ്ണ തൃപ്തി വന്നതിന് ശേഷം മാത്രം ₹650 ലൈസൻസ് വാങ്ങിയാൽ മതി.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purchase & Activation -->
+    <section class="section" id="buy">
+      <h2 data-ml="4. ₹650 പെയ്മെന്റും Serial Key ആക്ടിവേഷനും" data-en="4. ₹650 Payment &amp; Serial Key Activation">4. ₹650 പെയ്മെന്റും Serial Key ആക്ടിവേഷനും</h2>
+      <div class="grid-2">
+        <div class="feature-card">
+          <h3 data-ml="ഘട്ടം A: Device ID കോപ്പി ചെയ്യുക" data-en="Step A: Copy Your Device ID">ഘട്ടം A: Device ID കോപ്പി ചെയ്യുക</h3>
+          <p data-ml="BANDHAM ആപ്പിന്റെ മുകളിലുള്ള Trial / License ബാറിൽ തൊട്ട് നിങ്ങളുടെ ഫോണിന്റെ തനതായ Device ID (ഉദാ: BND-XXXX-XXXX) കോപ്പി ചെയ്യുക." data-en="Tap the Trial/License banner inside BANDHAM and copy your phone's unique Device ID (e.g., BND-XXXX-XXXX).">
+            BANDHAM ആപ്പിന്റെ മുകളിലുള്ള Trial / License ബാറിൽ തൊട്ട് നിങ്ങളുടെ ഫോണിന്റെ തനതായ Device ID (ഉദാ: BND-XXXX-XXXX) കോപ്പി ചെയ്യുക.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3 data-ml="ഘട്ടം B: ₹650 Pay ചെയ്ത് Serial Key വാങ്ങുക" data-en="Step B: Pay ₹650 &amp; Receive Serial Key">ഘട്ടം B: ₹650 Pay ചെയ്ത് Serial Key വാങ്ങുക</h3>
+          <p id="paymentInstructions">
+            <span data-ml="₹650 പെയ്മെന്റ് നൽകിയ ശേഷം സ്ക്രീൻഷോട്ടും Device ID-യും WhatsApp-ലോ" data-en="After paying ₹650, send your payment screenshot and Device ID via WhatsApp or email to">₹650 പെയ്മെന്റ് നൽകിയ ശേഷം സ്ക്രീൻഷോട്ടും Device ID-യും WhatsApp-ലോ</span>
+            <a href="mailto:thebomego@gmail.com">thebomego@gmail.com</a><span data-ml="-ലോ അയച്ചാൽ ഉടൻ Serial Key ലഭിക്കും." data-en=" to receive your Serial Key immediately.">-ലോ അയച്ചാൽ ഉടൻ Serial Key ലഭിക്കും.</span>
+          </p>
+          <div id="upiLiveBox" class="hidden" style="margin-top:10px;">
+            <div style="margin-bottom:6px;"><strong>UPI ID:</strong> <code id="upiIdCode"></code> <button class="copy-btn" type="button" onclick="copyText('upiIdCode', this)" data-ml="കോപ്പി" data-en="Copy">കോപ്പി</button></div>
+            <div><strong>GPay / WhatsApp:</strong> <code id="gpayNumCode">9895912569</code> <button class="copy-btn" type="button" onclick="copyText('gpayNumCode', this)" data-ml="കോപ്പി" data-en="Copy">കോപ്പി</button></div>
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+              <a id="upiPayBtn" class="btn-primary" style="padding:9px 14px; font-size:0.88rem;" href="#" data-ml="UPI വഴി ₹650 Pay ചെയ്യുക" data-en="Pay ₹650 via UPI">UPI വഴി ₹650 Pay ചെയ്യുക</a>
+              <a id="waSendBtn" class="btn-secondary hidden" style="padding:8px 14px; font-size:0.88rem;" href="#" target="_blank" rel="noopener" data-ml="WhatsApp-ൽ Device ID അയക്കുക" data-en="Send Device ID on WhatsApp">WhatsApp-ൽ Device ID അയക്കുക</a>
+            </div>
+          </div>
+          <div id="razorpayLiveBox" class="hidden" style="margin-top:10px;">
+            <a id="razorpayBtn" class="btn-primary" style="padding:9px 14px; font-size:0.88rem;" href="#" target="_blank" rel="noopener">Pay ₹650 Online (Razorpay)</a>
+          </div>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong data-ml="ശ്രദ്ധിക്കുക:" data-en="Note:">ശ്രദ്ധിക്കുക:</strong>
+        <span data-ml="ഒരു Serial Key ഒരു ഫോണിൽ മാത്രമേ പ്രവർത്തിക്കൂ. ഫോൺ മാറ്റുകയോ ഫോർമാറ്റ് ചെയ്യുകയോ ചെയ്യുമ്പോൾ Google Drive ബാക്കപ്പ് ഉപയോഗിക്കാനും ലൈസൻസ് സഹായത്തിനുമായി" data-en="Each Serial Key binds securely to one Android device. Use built-in Google Drive backup before changing phones and contact">ഒരു Serial Key ഒരു ഫോണിൽ മാത്രമേ പ്രവർത്തിക്കൂ. ഫോൺ മാറ്റുകയോ ഫോർമാറ്റ് ചെയ്യുകയോ ചെയ്യുമ്പോൾ Google Drive ബാക്കപ്പ് ഉപയോഗിക്കാനും ലൈസൻസ് സഹായത്തിനുമായി</span>
+        <a href="mailto:thebomego@gmail.com">thebomego@gmail.com</a><span data-ml="-ൽ ബന്ധപ്പെടാം." data-en=" for assistance.">-ൽ ബന്ധപ്പെടാം.</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© 2026 <strong>BOMEGO</strong>. All Rights Reserved. Protected under the Indian Copyright Act, 1957.</div>
+      <div style="margin-top:6px;">
+        <a href="privacy.html" data-ml="സ്വകാര്യതാ നയം &amp; നിബന്ധനകൾ" data-en="Privacy Policy &amp; Terms">സ്വകാര്യതാ നയം &amp; നിബന്ധനകൾ</a> •
+        <a href="mailto:thebomego@gmail.com">thebomego@gmail.com</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fallback dialog if OFFICIAL_APK_URL is not configured yet -->
+  <div id="apkSetupModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 data-ml="ഔദ്യോഗിക ഡൗൺലോഡ് ലിങ്ക്" data-en="Official Download Link">ഔദ്യോഗിക ഡൗൺലോഡ് ലിങ്ക്</h3>
+      <p>
+        <span data-ml="ഈ വെബ്സൈറ്റ് ഹോസ്റ്റ് ചെയ്യുമ്പോൾ BOMEGO നിങ്ങളുടെ GitHub Releases / CDN APK ലിങ്ക് ഈ പേജിൽ ചേർത്താൽ ഉടൻ ഡൗൺലോഡ് ആരംഭിക്കും. താൽക്കാലികമായി APK ലഭിക്കാൻ" data-en="Once hosted, set OFFICIAL_APK_URL in docs/index.html to your GitHub Releases HTTPS APK link to start direct downloads. Meanwhile, contact">ഈ വെബ്സൈറ്റ് ഹോസ്റ്റ് ചെയ്യുമ്പോൾ BOMEGO നിങ്ങളുടെ GitHub Releases / CDN APK ലിങ്ക് ഈ പേജിൽ ചേർത്താൽ ഉടൻ ഡൗൺലോഡ് ആരംഭിക്കും. താൽക്കാലികമായി APK ലഭിക്കാൻ</span>
+        <a href="mailto:thebomego@gmail.com">thebomego@gmail.com</a><span data-ml="-ലേക്ക് ബന്ധപ്പെടാം." data-en=" to request the official release.">-ലേക്ക് ബന്ധപ്പെടാം.</span>
+      </p>
+      <button class="btn-primary" type="button" onclick="document.getElementById('apkSetupModal').classList.add('hidden')">OK</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BOMEGO DEPLOYMENT CONFIGURATION (Edit these 4 lines before publishing)
+    // =========================================================================
+    const OFFICIAL_APK_URL = "https://github.com/Bomego/bandham/releases/download/v1.0.0/BANDHAM-release.apk";
+    const BOMEGO_UPI_ID = "biz.bomego208@fbl";
+    const BOMEGO_WHATSAPP = "919895912569";
+    const RAZORPAY_LINK = "";    // Optional: "https://rzp.io/l/..."
+    // =========================================================================
+
+    let currentLang = "ml";
+    const langToggle = document.getElementById("langToggle");
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-ml][data-en]").forEach((el) => {
+        el.textContent = el.getAttribute(lang === "ml" ? "data-ml" : "data-en");
+      });
+      langToggle.textContent = lang === "ml" ? "English" : "മലയാളം";
+    }
+
+    langToggle.addEventListener("click", () => {
+      applyLanguage(currentLang === "ml" ? "en" : "ml");
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      if (OFFICIAL_APK_URL && OFFICIAL_APK_URL.trim().length > 0) {
+        window.location.href = OFFICIAL_APK_URL.trim();
+      } else {
+        document.getElementById("apkSetupModal").classList.remove("hidden");
+      }
+    });
+
+    if (BOMEGO_UPI_ID.trim()) {
+      document.getElementById("upiIdCode").textContent = BOMEGO_UPI_ID.trim();
+      document.getElementById("upiPayBtn").href =
+        "upi://pay?pa=" + encodeURIComponent(BOMEGO_UPI_ID.trim()) +
+        "&pn=" + encodeURIComponent("BOMEGO BANDHAM") +
+        "&am=650&cu=INR&tn=" + encodeURIComponent("BANDHAM App License");
+      document.getElementById("upiLiveBox").classList.remove("hidden");
+    }
+
+    if (BOMEGO_WHATSAPP.trim()) {
+      const waBtn = document.getElementById("waSendBtn");
+      waBtn.href =
+        "https://wa.me/" + encodeURIComponent(BOMEGO_WHATSAPP.trim()) +
+        "?text=" + encodeURIComponent("Hi BOMEGO, I paid ₹650 for BANDHAM. Here is my Device ID: ");
+      waBtn.classList.remove("hidden");
+      document.getElementById("upiLiveBox").classList.remove("hidden");
+    }
+
+    if (RAZORPAY_LINK.trim()) {
+      document.getElementById("razorpayBtn").href = RAZORPAY_LINK.trim();
+      document.getElementById("razorpayLiveBox").classList.remove("hidden");
+    }
+
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = currentLang === "ml" ? "കോപ്പി ചെയ്തു ✓" : "Copied ✓";
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
