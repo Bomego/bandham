@@ -1,9 +1,9 @@
 {
-  "latestBuildNumber": 5,
-  "versionName": "1.1.1",
-  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.1.1/BANDHAM-release.apk",
+  "latestBuildNumber": 6,
+  "versionName": "1.1.2",
+  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.1.2/BANDHAM-release.apk",
   "portalUrl": "https://bomego.github.io/bandham/",
-  "notesMl": "ഫോണിന്റെ സ്വന്തം ഡിഫോൾട്ട് ഫോണ്ട് വൃത്തിയായി ക്രമീകരിച്ചു, പോർട്രെയിറ്റ് മോഡിൽ BANDHAM പേര് പൂർണ്ണമായി കാണുന്ന തരത്തിൽ ഹെഡർ മെച്ചപ്പെടുത്തി.",
-  "notesEn": "Refined system font weights for cleaner readability and fixed portrait header so BANDHAM displays in full.",
+  "notesMl": "മലയാളം / English ഭാഷ മാറ്റാൻ ഹെഡറിൽ ഒരു സിംഗിൾ ബട്ടൺ നൽകി കൂടുതൽ ലളിതമാക്കി.",
+  "notesEn": "Simplified header language switch to a single English/Malayalam toggle button.",
   "forceUpdate": false
 }
