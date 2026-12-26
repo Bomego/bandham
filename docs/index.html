@@ -467,6 +467,68 @@
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
     }
 
+    .trust-banner {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-left: 5px solid var(--mint);
+      border-radius: 16px;
+      padding: 18px 18px;
+      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.06);
+    }
+
+    .trust-banner h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-banner p {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .safe-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .safe-pill {
+      background: var(--mint-bg);
+      color: #065f46;
+      border: 1px solid var(--mint-border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .modal-steps {
+      display: grid;
+      gap: 9px;
+      margin: 12px 0 16px;
+    }
+
+    .modal-step {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.89rem;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+
+    .modal-step strong {
+      color: var(--sapphire);
+    }
+
     .modal-card h3 {
       margin-top: 0;
       color: var(--navy);
@@ -542,6 +604,20 @@
         <div class="meta-mini"><strong>Version:</strong> 1.1.2 (Build 6) • Android</div>
         <div class="meta-mini"><strong>Support:</strong> <a href="mailto:thebomego@gmail.com">thebomego@gmail.com</a></div>
       </aside>
+    </section>
+
+    <!-- Simple No-Virus Trust Assurance Card -->
+    <section class="trust-banner" id="safety">
+      <h3 data-ml="🛡️ പേടിക്കാതെ ഇൻസ്റ്റാൾ ചെയ്യൂ — 100% സുരക്ഷിതം (വൈറസ് അല്ല)" data-en="🛡️ 100% Safe Official App — Why Android Shows a Notice">🛡️ പേടിക്കാതെ ഇൻസ്റ്റാൾ ചെയ്യൂ — 100% സുരക്ഷിതം (വൈറസ് അല്ല)</h3>
+      <p data-ml="Play Store-ന് പുറത്തുനിന്ന് ഏത് നല്ല ആപ്പ് ഡൗൺലോഡ് ചെയ്താലും Chrome-ൽ 'File might be harmful' എന്ന് പൊതുവായി കാണിക്കാറുണ്ട്. അത് സാധാരണ Android സുരക്ഷാ അറിയിപ്പ് മാത്രമാണ് — BANDHAM-ൽ ഒട്ടും വൈറസ് ഇല്ല!" data-en="Whenever you download any genuine Android app directly outside Google Play, Chrome displays a standard 'File might be harmful' message. It is just a normal Android notice — BANDHAM is completely safe and verified by BOMEGO.">
+        Play Store-ന് പുറത്തുനിന്ന് ഏത് നല്ല ആപ്പ് ഡൗൺലോഡ് ചെയ്താലും Chrome-ൽ 'File might be harmful' എന്ന് പൊതുവായി കാണിക്കാറുണ്ട്. അത് സാധാരണ Android സുരക്ഷാ അറിയിപ്പ് മാത്രമാണ് — BANDHAM-ൽ ഒട്ടും വൈറസ് ഇല്ല!
+      </p>
+      <div class="safe-pills">
+        <span class="safe-pill" data-ml="❌ Contacts എടുക്കില്ല" data-en="❌ Never reads Contacts">❌ Contacts എടുക്കില്ല</span>
+        <span class="safe-pill" data-ml="❌ SMS / OTP വായിക്കില്ല" data-en="❌ Never reads SMS / OTP">❌ SMS / OTP വായിക്കില്ല</span>
+        <span class="safe-pill" data-ml="❌ Call Logs തൊടില്ല" data-en="❌ Never accesses Call Logs">❌ Call Logs തൊടില്ല</span>
+        <span class="safe-pill" data-ml="✅ വിവരങ്ങൾ നിങ്ങളുടെ ഫോണിൽ മാത്രം" data-en="✅ Data stays privately on your phone">✅ വിവരങ്ങൾ നിങ്ങളുടെ ഫോണിൽ മാത്രം</span>
+      </div>
     </section>
 
     <!-- Trust & Verification -->
@@ -686,6 +762,37 @@
     </footer>
   </main>
 
+  <!-- Friendly Pre-Download Safe Install Guide Modal -->
+  <div id="safeInstallModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 data-ml="🛡️ 100% സുരക്ഷിതം — ഇൻസ്റ്റാൾ ചെയ്യുന്ന വിധം" data-en="🛡️ 100% Safe — 3 Easy Steps to Install">🛡️ 100% സുരക്ഷിതം — ഇൻസ്റ്റാൾ ചെയ്യുന്ന വിധം</h3>
+      <p style="font-size:0.9rem; color:#475569; margin:0;" data-ml="Play Store വഴി അല്ലാത്തതുകൊണ്ട് ഡൗൺലോഡ് ചെയ്യുമ്പോൾ Android ഒരു സാധാരണ അറിയിപ്പ് കാണിക്കും. പേടിക്കേണ്ടതില്ല — ഈ 3 ചെറിയ കാര്യങ്ങൾ ചെയ്താൽ മതി:" data-en="Because this is a direct official download outside Google Play, Android shows standard safety prompts. Just follow these 3 simple steps:">
+        Play Store വഴി അല്ലാത്തതുകൊണ്ട് ഡൗൺലോഡ് ചെയ്യുമ്പോൾ Android ഒരു സാധാരണ അറിയിപ്പ് കാണിക്കും. പേടിക്കേണ്ടതില്ല — ഈ 3 ചെറിയ കാര്യങ്ങൾ ചെയ്താൽ മതി:
+      </p>
+      <div class="modal-steps">
+        <div class="modal-step">
+          <strong>1.</strong> <span data-ml="Chrome-ൽ 'File might be harmful' എന്ന് കണ്ടാൽ 'Download anyway' അമർത്തുക." data-en="If Chrome says 'File might be harmful', tap 'Download anyway'.">Chrome-ൽ 'File might be harmful' എന്ന് കണ്ടാൽ 'Download anyway' അമർത്തുക.</span>
+        </div>
+        <div class="modal-step">
+          <strong>2.</strong> <span data-ml="ഡൗൺലോഡ് ആയ ഫയൽ തുറക്കുമ്പോൾ 'Settings → Allow from this source' ഓൺ ആക്കുക." data-en="When opening the file, tap Settings and enable 'Allow from this source'.">ഡൗൺലോഡ് ആയ ഫയൽ തുറക്കുമ്പോൾ 'Settings → Allow from this source' ഓൺ ആക്കുക.</span>
+        </div>
+        <div class="modal-step">
+          <strong>3.</strong> <span data-ml="Play Protect ചോദിച്ചാൽ 'Scan app' അല്ലെങ്കിൽ 'Install anyway' തൊട്ട് ആപ്പ് തുറക്കാം!" data-en="If Play Protect asks, tap 'Scan app' or 'Install anyway' to finish installing!">Play Protect ചോദിച്ചാൽ 'Scan app' അല്ലെങ്കിൽ 'Install anyway' തൊട്ട് ആപ്പ് തുറക്കാം!</span>
+        </div>
+      </div>
+      <div id="dlStartedHint" class="hidden" style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:9px 12px; border-radius:10px; font-size:0.86rem; font-weight:600; margin-bottom:12px;" data-ml="✅ ഡൗൺലോഡ് തുടങ്ങി! ഇപ്പോൾ സ്ക്രീനിൽ വരുന്ന സന്ദേശത്തിൽ 'Download anyway' അമർത്തൂ." data-en="✅ Download started! Tap 'Download anyway' if Chrome asks.">
+        ✅ ഡൗൺലോഡ് തുടങ്ങി! ഇപ്പോൾ സ്ക്രീനിൽ വരുന്ന സന്ദേശത്തിൽ 'Download anyway' അമർത്തൂ.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button id="confirmDownloadBtn" class="btn-primary" style="width:100%;" type="button">
+          <span>⬇</span>
+          <span data-ml="മനസ്സിലായി, ഇപ്പോൾ ഡൗൺലോഡ് തുടങ്ങുക" data-en="Got it, Start Official Download">മനസ്സിലായി, ഇപ്പോൾ ഡൗൺലോഡ് തുടങ്ങുക</span>
+        </button>
+        <button class="btn-secondary" style="width:100%; padding:9px 14px; font-size:0.88rem;" type="button" onclick="document.getElementById('safeInstallModal').classList.add('hidden')" data-ml="അടയ്ക്കുക" data-en="Close">അടയ്ക്കുക</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Fallback dialog if OFFICIAL_APK_URL is not configured yet -->
   <div id="apkSetupModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -726,9 +833,17 @@
 
     document.getElementById("downloadBtn").addEventListener("click", () => {
       if (OFFICIAL_APK_URL && OFFICIAL_APK_URL.trim().length > 0) {
-        window.location.href = OFFICIAL_APK_URL.trim();
+        document.getElementById("dlStartedHint").classList.add("hidden");
+        document.getElementById("safeInstallModal").classList.remove("hidden");
       } else {
         document.getElementById("apkSetupModal").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("confirmDownloadBtn").addEventListener("click", () => {
+      if (OFFICIAL_APK_URL && OFFICIAL_APK_URL.trim().length > 0) {
+        document.getElementById("dlStartedHint").classList.remove("hidden");
+        window.location.href = OFFICIAL_APK_URL.trim();
       }
     });
 
