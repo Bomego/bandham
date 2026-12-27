@@ -1,9 +1,9 @@
 {
-  "latestBuildNumber": 6,
-  "versionName": "1.1.2",
-  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.1.2/BANDHAM-release.apk",
+  "latestBuildNumber": 7,
+  "versionName": "1.2.0",
+  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.2.0/BANDHAM-release.apk",
   "portalUrl": "https://bomego.github.io/bandham/",
-  "notesMl": "മലയാളം / English ഭാഷ മാറ്റാൻ ഹെഡറിൽ ഒരു സിംഗിൾ ബട്ടൺ നൽകി കൂടുതൽ ലളിതമാക്കി.",
-  "notesEn": "Simplified header language switch to a single English/Malayalam toggle button.",
+  "notesMl": "പുതിയ Warm Kerala Heritage ഡിസൈൻ, മെച്ചപ്പെട്ട AI മലയാളം കൈയക്ഷര സ്കാനർ (തെറ്റായ ഫോട്ടോകൾക്ക് സ്കാൻ ക്രെഡിറ്റ് ഓട്ടോ-റീഫണ്ട്), സ്കാൻ പേജ് & ഡാറ്റ ഡിലീറ്റ് സൗകര്യം, എല്ലാ പേജിലും Bottom Navigation & Swipe, Lifetime Active ബാഡ്ജ്, ഒറ്റത്തവണ ക്ലിക്കിൽ തുറക്കുന്ന live GPay/WhatsApp/Email ലിങ്കുകൾ, 1-മിനിറ്റ് Auto-Lock, അപ്‌ഡേറ്റ് ചെക്ക് പോപ്പ്അപ്പ്.",
+  "notesEn": "Warm Kerala Heritage 6-page redesign, upgraded AI Malayalam handwriting scanner with auto-refund for invalid photos, delete scanned page with linked data, persistent bottom navigation with swipe & smooth direct jumps, Lifetime Active badge, live one-tap GPay/WhatsApp/Email links, 1-minute auto-lock, and improved update alerts.",
   "forceUpdate": false
 }
