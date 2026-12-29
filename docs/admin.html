@@ -312,6 +312,36 @@
       box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
       flex-shrink: 0;
     }
+    @keyframes pulseOnline {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .online-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .online-badge .p-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulseOnline 1.8s infinite;
+    }
+    .icon-pill.auto-on {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
     .tb-actions {
       display: flex;
       align-items: center;
@@ -1028,6 +1058,7 @@
             </div>
           </div>
           <div class="tb-actions">
+            <button type="button" class="icon-pill auto-on" onclick="toggleAutoSync()" id="btnAutoSync" title="Automatically sync every 30 seconds">● Live 30s</button>
             <button type="button" class="icon-pill" onclick="toggleLang()" id="btnLang">മലയാളം</button>
             <button type="button" class="icon-pill primary" onclick="saveAndLoad()">↻ <span data-en="Sync" data-ml="സിങ്ക്">Sync</span></button>
             <button type="button" class="icon-pill" onclick="lockConsole()" title="Lock Console">🔒</button>
@@ -1176,6 +1207,7 @@
               </div>
               <div class="chips">
                 <button type="button" class="chip active" onclick="setTrialFilter('all', this)">All</button>
+                <button type="button" class="chip" onclick="setTrialFilter('online', this)">🟢 Active (10m)</button>
                 <button type="button" class="chip" onclick="setTrialFilter('licensed', this)">Licensed</button>
                 <button type="button" class="chip" onclick="setTrialFilter('trial', this)">Trial</button>
                 <button type="button" class="chip" onclick="setTrialFilter('blocked', this)">Blocked</button>
@@ -1492,7 +1524,85 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  let autoSyncEnabled = true;
+  let autoSyncTimer = null;
+
+  function isRecentlyActive(iso) {
+    if (!iso) return false;
+    const ms = Date.parse(iso);
+    if (Number.isNaN(ms)) return false;
+    return (Date.now() - ms) <= 10 * 60 * 1000;
+  }
+
+  function formatIst(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    try {
+      return d.toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      }) + ' IST';
+    } catch (_) {
+      return iso.slice(0, 16).replace('T', ' ');
+    }
+  }
+
+  function formatRelativeTime(iso) {
+    if (!iso) return '—';
+    const ms = Date.parse(iso);
+    if (Number.isNaN(ms)) return '—';
+    const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+    if (diffSec < 60) return 'Just now';
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}m ago`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr}h ago`;
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay === 1) return 'Yesterday';
+    return `${diffDay}d ago`;
+  }
+
+  function toggleAutoSync() {
+    autoSyncEnabled = !autoSyncEnabled;
+    const btn = document.getElementById('btnAutoSync');
+    if (autoSyncEnabled) {
+      btn.classList.add('auto-on');
+      btn.textContent = '● Live 30s';
+      startAutoSync();
+      showToast('Auto-sync ON (every 30s)');
+    } else {
+      btn.classList.remove('auto-on');
+      btn.textContent = '○ Live Off';
+      stopAutoSync();
+      showToast('Auto-sync paused');
+    }
+  }
+
+  function startAutoSync() {
+    stopAutoSync();
+    if (!autoSyncEnabled) return;
+    autoSyncTimer = setInterval(() => {
+      if (document.hidden) return;
+      if (consoleView.classList.contains('hidden')) return;
+      if (!adminSec.value.trim()) return;
+      saveAndLoad(true);
+    }, 30000);
+  }
+
+  function stopAutoSync() {
+    if (autoSyncTimer) {
+      clearInterval(autoSyncTimer);
+      autoSyncTimer = null;
+    }
+  }
+
   function lockConsole() {
+    stopAutoSync();
     safeDel('bnd_admin_sec');
     adminSec.value = '';
     consoleView.classList.add('hidden');
@@ -1553,10 +1663,12 @@
     return data;
   }
 
-  async function saveAndLoad() {
+  async function saveAndLoad(silent = false) {
     try {
-      loginErr.textContent = '';
-      onlineStatus.textContent = 'Syncing...';
+      if (!silent) {
+        loginErr.textContent = '';
+        onlineStatus.textContent = 'Syncing...';
+      }
       const data = await callAdmin({ action: 'admin_list' });
       cachedLicenses = data.licenses || [];
       cachedTrials = data.trials || [];
@@ -1565,10 +1677,20 @@
       bottomNav.classList.remove('hidden');
       updateKpis();
       applyFilters();
-      onlineStatus.textContent = `Synced • ${cachedLicenses.length} keys • ${cachedTrials.length} devices`;
+      const activeNow = cachedTrials.filter(t => isRecentlyActive(t.last_seen_at)).length;
+      const syncTime = new Date().toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      });
+      onlineStatus.textContent = `Synced ${syncTime} IST • ${activeNow} active (10m) • ${cachedTrials.length} devices`;
+      startAutoSync();
     } catch (e) {
-      loginErr.textContent = e.message;
-      onlineStatus.textContent = 'Sync error';
+      if (!silent) {
+        loginErr.textContent = e.message;
+        onlineStatus.textContent = 'Sync error';
+      }
     }
   }
 
@@ -1577,6 +1699,7 @@
     const unused = cachedLicenses.filter(l => l.status === 'unused');
     const revoked = cachedLicenses.filter(l => l.status === 'revoked');
     const blocked = cachedTrials.filter(t => t.status === 'blocked');
+    const onlineNow = cachedTrials.filter(t => isRecentlyActive(t.last_seen_at)).length;
     const revenue = active.reduce((sum, l) => sum + (Number(l.price_inr) || 399), 0);
     const scans = cachedTrials.reduce((sum, t) => sum + (Number(t.scans_used) || 0), 0);
 
@@ -1585,7 +1708,9 @@
     document.getElementById('kpiUnused').textContent = String(unused.length);
     document.getElementById('kpiRevoked').textContent = `${revoked.length} revoked`;
     document.getElementById('kpiTrials').textContent = String(cachedTrials.length);
-    document.getElementById('kpiBlocked').textContent = `${blocked.length} blocked`;
+    document.getElementById('kpiBlocked').textContent = onlineNow > 0
+      ? `🟢 ${onlineNow} active (10m) • ${blocked.length} blocked`
+      : `${blocked.length} blocked`;
     document.getElementById('kpiScans').textContent = String(scans);
     document.getElementById('navCntDevices').textContent = String(cachedTrials.length);
     document.getElementById('navCntKeys').textContent = String(cachedLicenses.length);
@@ -1725,12 +1850,16 @@
       ? recent.map(t => {
           const activeLic = licenseByDev[normDev(t.device_id)];
           const isLic = Boolean(activeLic);
+          const isOnline = isRecentlyActive(t.last_seen_at);
           const maxS = isLic ? (t.scan_limit || 100) : 10;
           return `
             <div class="quick-row">
               <div style="min-width:0;">
-                <div class="qr-title">${esc(t.owner_name || t.device_id)}</div>
-                <div class="qr-sub">${esc(t.device_model || 'Android')} • v${esc(t.app_version || '1.0')} • ${Number(t.scans_used || 0)}/${maxS} scans</div>
+                <div class="qr-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  ${esc(t.owner_name || t.device_id)}
+                  ${isOnline ? '<span class="online-badge"><span class="p-dot"></span>Active</span>' : ''}
+                </div>
+                <div class="qr-sub">${esc(t.device_model || 'Android')} • ${formatRelativeTime(t.last_seen_at)} • ${Number(t.scans_used || 0)}/${maxS} scans</div>
               </div>
               <span class="pill ${t.status === 'blocked' ? 'blocked' : (isLic ? 'active' : 'trial')}">
                 ${t.status === 'blocked' ? 'Blocked' : (isLic ? 'Licensed' : 'Trial')}
@@ -1744,6 +1873,8 @@
     document.getElementById('trialClear').classList.toggle('show', tq.length > 0);
     const filteredTrials = cachedTrials.filter(t => {
       const isLic = Boolean(licenseByDev[normDev(t.device_id)]);
+      const isOnline = isRecentlyActive(t.last_seen_at);
+      if (trialFilter === 'online' && !isOnline) return false;
       if (trialFilter === 'licensed' && !isLic) return false;
       if (trialFilter === 'trial' && (isLic || t.status === 'blocked')) return false;
       if (trialFilter === 'blocked' && t.status !== 'blocked') return false;
@@ -1791,7 +1922,11 @@
                 <td><span class="pill ${pillCls}">${pillTxt}</span></td>
                 <td>${renderScanBar(used, maxScans)}</td>
                 <td>
-                  <div style="font-size:0.78rem; color:var(--ink-2);">${esc((t.last_seen_at || '').slice(0, 16).replace('T', ' ') || '—')}</div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span style="font-size:0.79rem;font-weight:700;color:var(--ink);">${formatRelativeTime(t.last_seen_at)}</span>
+                    ${isRecentlyActive(t.last_seen_at) ? '<span class="online-badge"><span class="p-dot"></span>Active</span>' : ''}
+                  </div>
+                  <div class="td-sub">${formatIst(t.last_seen_at)}</div>
                   <div class="td-sub">${isLic ? 'Lifetime Active' : `Exp: ${esc((t.trial_expires_at || '').slice(0, 10) || '—')}`}</div>
                 </td>
                 <td>
@@ -1832,7 +1967,8 @@
             ${(t.owner_phone || activeLic?.customer_phone) ? `📞 <a class="phone-link" href="tel:${esc(t.owner_phone || activeLic.customer_phone)}">${esc(t.owner_phone || activeLic.customer_phone)}</a><br/>` : ''}
             ${t.owner_address ? `📍 ${esc(t.owner_address)}<br/>` : ''}
             📱 ${esc(t.device_model || 'Android')} • v${esc(t.app_version || '1.0')}<br/>
-            ${isLic ? `Seen: ${esc((t.last_seen_at || '').slice(0, 16).replace('T', ' ') || '—')}` : `⏳ Exp: ${esc((t.trial_expires_at || '').slice(0, 10) || '—')} • Seen: ${esc((t.last_seen_at || '').slice(0, 16).replace('T', ' ') || '—')}`}
+            ${isRecentlyActive(t.last_seen_at) ? `<div style="margin:3px 0;"><span class="online-badge"><span class="p-dot"></span>Active • ${formatRelativeTime(t.last_seen_at)}</span></div>` : ''}
+            ${isLic ? `Last seen: <strong>${formatRelativeTime(t.last_seen_at)}</strong> (${formatIst(t.last_seen_at)})` : `Last seen: <strong>${formatRelativeTime(t.last_seen_at)}</strong> (${formatIst(t.last_seen_at)})<br/>⏳ Exp: ${esc((t.trial_expires_at || '').slice(0, 10) || '—')}`}
           </div>
           <div style="margin-top:8px;">${renderScanBar(used, maxScans)}</div>
           <div class="ic-actions">
