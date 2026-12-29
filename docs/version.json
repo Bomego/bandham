@@ -1,9 +1,9 @@
 {
-  "latestBuildNumber": 7,
-  "versionName": "1.2.0",
-  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.2.0/BANDHAM-release.apk",
+  "latestBuildNumber": 8,
+  "versionName": "1.2.1",
+  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.2.1/BANDHAM-release.apk",
   "portalUrl": "https://bomego.github.io/bandham/",
-  "notesMl": "പുതിയ Warm Kerala Heritage ഡിസൈൻ, മെച്ചപ്പെട്ട AI മലയാളം കൈയക്ഷര സ്കാനർ (തെറ്റായ ഫോട്ടോകൾക്ക് സ്കാൻ ക്രെഡിറ്റ് ഓട്ടോ-റീഫണ്ട്), സ്കാൻ പേജ് & ഡാറ്റ ഡിലീറ്റ് സൗകര്യം, എല്ലാ പേജിലും Bottom Navigation & Swipe, Lifetime Active ബാഡ്ജ്, ഒറ്റത്തവണ ക്ലിക്കിൽ തുറക്കുന്ന live GPay/WhatsApp/Email ലിങ്കുകൾ, 1-മിനിറ്റ് Auto-Lock, അപ്‌ഡേറ്റ് ചെക്ക് പോപ്പ്അപ്പ്.",
-  "notesEn": "Warm Kerala Heritage 6-page redesign, upgraded AI Malayalam handwriting scanner with auto-refund for invalid photos, delete scanned page with linked data, persistent bottom navigation with swipe & smooth direct jumps, Lifetime Active badge, live one-tap GPay/WhatsApp/Email links, 1-minute auto-lock, and improved update alerts.",
+  "notesMl": "ഇടതുവശത്തെ BANDHAM ലോഗോയിൽ യൂസർ വിവരങ്ങളും Sign Out ഓപ്ഷനും, മൃദുവായ button press ആനിമേഷൻ, Lifetime Active ആനിമേഷൻ Certificate Popup (Device ID & Serial Key), വേഗത്തിലുള്ള App Open, Live Flowing Kerala Hills wave, മെച്ചപ്പെട്ട മലയാളം AI സ്കാനർ (10 ട്രയൽ / 100 ലൈസൻസ് സ്കാനുകൾ, സെർവർ തിരക്കിന് ക്രെഡിറ്റ് ഓട്ടോ-റീഫണ്ട്), Already Activated ഡിസ്പ്ലേ.",
+  "notesEn": "Top-left BANDHAM logo opens User Details & Sign Out sheet, tactile button press feel across menus and nav, animated Lifetime Active certificate popup (Device ID & Serial Key), instant app startup, live gently animated Kerala Hills footer wave, upgraded Malayalam AI scanner (10 trial / 100 licensed scans, auto-refund when servers are busy), and clean Already Activated status for paid devices.",
   "forceUpdate": false
 }
