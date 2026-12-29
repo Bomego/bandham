@@ -593,8 +593,53 @@
     }
     .search-wrap input {
       padding-left: 36px;
+      padding-right: 34px;
       background: var(--surface-soft);
     }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: #e2e8f0;
+      color: var(--ink-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: flex; }
+    .code.copyable { cursor: pointer; transition: background 0.14s; }
+    .code.copyable:hover { background: #d4ece6; }
+    .danger-note {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      margin: 10px 0 12px;
+    }
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin: 6px 0 14px;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+    }
+    .chk-row input { width: 17px; height: 17px; margin: 0; accent-color: var(--danger); }
 
     .chips {
       display: flex;
@@ -1127,6 +1172,7 @@
               <div class="search-wrap">
                 <span class="s-ico">🔍</span>
                 <input id="trialSearch" oninput="applyFilters()" placeholder="Search name, phone, place, device ID..." />
+                <button type="button" class="search-clear" id="trialClear" onclick="clearSearch('trialSearch')">×</button>
               </div>
               <div class="chips">
                 <button type="button" class="chip active" onclick="setTrialFilter('all', this)">All</button>
@@ -1157,6 +1203,7 @@
               <div class="search-wrap">
                 <span class="s-ico">🔍</span>
                 <input id="licSearch" oninput="applyFilters()" placeholder="Search serial key, name, phone, device..." />
+                <button type="button" class="search-clear" id="licClear" onclick="clearSearch('licSearch')">×</button>
               </div>
               <div class="chips">
                 <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
@@ -1259,6 +1306,22 @@
     </div>
   </div>
 
+  <!-- Safe Delete Confirmation Modal -->
+  <div id="delModal" class="modal-bg" onclick="if(event.target===this) closeDelete();">
+    <div class="modal-box">
+      <h3 id="delTitle" style="color:var(--danger);">Delete Record?</h3>
+      <div id="delMsg" class="danger-note"></div>
+      <label id="delLinkedWrap" class="chk-row hidden">
+        <input id="delLinkedChk" type="checkbox" />
+        <span id="delLinkedTxt">Also delete linked serial key</span>
+      </label>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+        <button type="button" class="btn sec" style="margin-top:0;" onclick="closeDelete()">Cancel</button>
+        <button type="button" class="btn" style="margin-top:0; background:var(--danger); box-shadow:0 6px 16px rgba(220,38,38,0.22);" onclick="confirmDelete()" id="delConfirmBtn">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
 <script>
   const DEFAULT_URL = 'https://qcfflsbytetoakgekshq.supabase.co';
   const DEFAULT_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjZmZsc2J5dGV0b2FrZ2Vrc2hxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxOTU0NDgsImV4cCI6MjExMTc3MTQ0OH0.ek0R8g1AXQshDWbRQmwV0Xrwvidp6WqgjF2WPqG8Aac';
@@ -1299,6 +1362,90 @@
   let cachedLicenses = [];
   let cachedTrials = [];
   let toastTimer = null;
+  let pendingDelete = null;
+
+  function clearSearch(id) {
+    document.getElementById(id).value = '';
+    applyFilters();
+  }
+
+  function resetAllFilters(type) {
+    if (type === 'trial') {
+      trialSearch.value = '';
+      trialFilter = 'all';
+      document.querySelectorAll('#tabDevices .chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+    } else {
+      licSearch.value = '';
+      statusFilter = 'all';
+      document.querySelectorAll('#tabKeys .chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+    }
+    applyFilters();
+  }
+
+  function openDeleteTrial(deviceId, linkedKey, displayName) {
+    pendingDelete = { kind: 'trial', deviceId, linkedKey: linkedKey || '' };
+    document.getElementById('delTitle').textContent = 'Delete Test Device?';
+    document.getElementById('delMsg').innerHTML =
+      `This will permanently remove <strong>${esc(displayName || deviceId)}</strong> (<span class="code">${esc(deviceId)}</span>) from Devices &amp; Trials.<br/><br/>This cannot be undone.`;
+    const wrap = document.getElementById('delLinkedWrap');
+    const chk = document.getElementById('delLinkedChk');
+    chk.checked = false;
+    if (linkedKey) {
+      document.getElementById('delLinkedTxt').textContent = `Also delete linked serial key (${linkedKey})`;
+      wrap.classList.remove('hidden');
+    } else {
+      wrap.classList.add('hidden');
+    }
+    document.getElementById('delConfirmBtn').textContent = 'Delete Device';
+    document.getElementById('delModal').classList.add('open');
+  }
+
+  function openDeleteLicense(serialKey, displayName) {
+    pendingDelete = { kind: 'license', serialKey };
+    document.getElementById('delTitle').textContent = 'Delete Serial Key?';
+    document.getElementById('delMsg').innerHTML =
+      `This will permanently remove serial key <span class="code">${esc(serialKey)}</span>${displayName && displayName !== '—' ? ` (<strong>${esc(displayName)}</strong>)` : ''}.<br/><br/>This cannot be undone.`;
+    document.getElementById('delLinkedWrap').classList.add('hidden');
+    document.getElementById('delConfirmBtn').textContent = 'Delete Key';
+    document.getElementById('delModal').classList.add('open');
+  }
+
+  function closeDelete() {
+    pendingDelete = null;
+    document.getElementById('delModal').classList.remove('open');
+  }
+
+  async function confirmDelete() {
+    if (!pendingDelete) return;
+    const btn = document.getElementById('delConfirmBtn');
+    const oldTxt = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Deleting...';
+    try {
+      if (pendingDelete.kind === 'trial') {
+        const delLinked = document.getElementById('delLinkedChk').checked;
+        await callAdmin({
+          action: 'admin_delete_trial',
+          deviceId: pendingDelete.deviceId,
+          deleteBoundLicenses: delLinked,
+        });
+        showToast(`Deleted device ${pendingDelete.deviceId}`);
+      } else {
+        await callAdmin({
+          action: 'admin_delete_license',
+          serialKey: pendingDelete.serialKey,
+        });
+        showToast(`Deleted key ${pendingDelete.serialKey}`);
+      }
+      closeDelete();
+      await saveAndLoad();
+    } catch (e) {
+      showToast(`Delete failed: ${e.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldTxt;
+    }
+  }
 
   const TAB_TITLES = {
     Overview: { en: 'Overview & Create', ml: 'ഓവർവ്യൂ & കീ' },
@@ -1604,6 +1751,7 @@
 
     // Devices & Trials filtering
     const tq = (trialSearch.value || '').trim().toLowerCase();
+    document.getElementById('trialClear').classList.toggle('show', tq.length > 0);
     const filteredTrials = cachedTrials.filter(t => {
       const isLic = Boolean(licenseByDev[normDev(t.device_id)]);
       if (trialFilter === 'licensed' && !isLic) return false;
@@ -1635,15 +1783,16 @@
             const maxScans = isLic ? (t.scan_limit || 100) : 10;
             const pillCls = t.status === 'blocked' ? 'blocked' : (isLic ? 'active' : 'trial');
             const pillTxt = t.status === 'blocked' ? 'Blocked' : (isLic ? 'Licensed' : 'Trial');
+            const dispName = t.owner_name || activeLic?.customer_name || '—';
             return `
               <tr>
                 <td>
-                  <span class="code">${esc(t.device_id)}</span>
+                  <span class="code copyable" title="Click to copy Device ID" onclick="copyStr('${esc(t.device_id)}')">${esc(t.device_id)}</span>
                   <div class="td-sub">${esc(t.device_model || 'Android')} • v${esc(t.app_version || '1.0')}</div>
                   ${isLic ? `<div class="td-sub" style="color:var(--green);font-weight:700;">Key: ${esc(activeLic.serial_key)}</div>` : ''}
                 </td>
                 <td>
-                  <div class="td-name">${esc(t.owner_name || activeLic?.customer_name || '—')}</div>
+                  <div class="td-name">${esc(dispName)}</div>
                   <div class="td-sub">
                     ${(t.owner_phone || activeLic?.customer_phone) ? `<a class="phone-link" href="tel:${esc(t.owner_phone || activeLic.customer_phone)}">${esc(t.owner_phone || activeLic.customer_phone)}</a>` : 'No phone'}
                     ${t.owner_address ? ` • ${esc(t.owner_address)}` : ''}
@@ -1660,14 +1809,15 @@
                     ${!isLic ? `<button type="button" class="sm-btn" onclick="prefillFromTrial('${esc(t.device_id)}')">Key</button>` : ''}
                     ${!isLic ? `<button type="button" class="sm-btn out" onclick="updTrial('${esc(t.device_id)}', { addDays: 3 })">+3d</button>` : ''}
                     ${t.status !== 'blocked'
-                      ? `<button type="button" class="sm-btn soft-danger" onclick="updTrial('${esc(t.device_id)}', { status: 'blocked' })">Block</button>`
+                      ? `<button type="button" class="sm-btn out" onclick="updTrial('${esc(t.device_id)}', { status: 'blocked' })">Block</button>`
                       : `<button type="button" class="sm-btn teal" onclick="updTrial('${esc(t.device_id)}', { status: 'trial' })">Unblock</button>`}
+                    <button type="button" class="sm-btn soft-danger" title="Delete test device" onclick="openDeleteTrial('${esc(t.device_id)}','${esc(activeLic?.serial_key || '')}','${esc(dispName === '—' ? '' : dispName)}')">Delete</button>
                   </div>
                 </td>
               </tr>`;
           }).join('')}
         </tbody>
-      </table>` : '<div class="empty-state">No matching devices found.</div>';
+      </table>` : `<div class="empty-state">No matching devices found.<br/><button type="button" class="sm-btn out" style="margin-top:10px;" onclick="resetAllFilters('trial')">Clear filters</button></div>`;
 
     // Mobile Devices Cards
     trialList.innerHTML = filteredTrials.map(t => {
@@ -1677,13 +1827,14 @@
       const maxScans = isLic ? (t.scan_limit || 100) : 10;
       const pillCls = t.status === 'blocked' ? 'blocked' : (isLic ? 'active' : 'trial');
       const pillTxt = t.status === 'blocked' ? 'Blocked' : (isLic ? 'Licensed' : 'Trial');
+      const dispName = t.owner_name || activeLic?.customer_name || 'Profile not filled yet';
       return `
         <div class="item-card">
           <div class="ic-top">
-            <span class="code">${esc(t.device_id)}</span>
+            <span class="code copyable" title="Tap to copy Device ID" onclick="copyStr('${esc(t.device_id)}')">${esc(t.device_id)}</span>
             <span class="pill ${pillCls}">${pillTxt}</span>
           </div>
-          <div class="ic-name">${esc(t.owner_name || activeLic?.customer_name || 'Profile not filled yet')}</div>
+          <div class="ic-name">${esc(dispName)}</div>
           <div class="ic-meta">
             ${isLic ? `<strong style="color:var(--green);">🔑 Key: ${esc(activeLic.serial_key)} • Lifetime Active</strong><br/>` : ''}
             ${(t.owner_phone || activeLic?.customer_phone) ? `📞 <a class="phone-link" href="tel:${esc(t.owner_phone || activeLic.customer_phone)}">${esc(t.owner_phone || activeLic.customer_phone)}</a><br/>` : ''}
@@ -1696,14 +1847,16 @@
             ${!isLic ? `<button type="button" class="sm-btn" onclick="prefillFromTrial('${esc(t.device_id)}')">🔑 Make Key</button>` : ''}
             ${!isLic ? `<button type="button" class="sm-btn out" onclick="updTrial('${esc(t.device_id)}', { addDays: 3 })">+3 Days</button>` : ''}
             ${t.status !== 'blocked'
-              ? `<button type="button" class="sm-btn soft-danger" onclick="updTrial('${esc(t.device_id)}', { status: 'blocked' })">Block</button>`
+              ? `<button type="button" class="sm-btn out" onclick="updTrial('${esc(t.device_id)}', { status: 'blocked' })">Block</button>`
               : `<button type="button" class="sm-btn teal" onclick="updTrial('${esc(t.device_id)}', { status: 'trial' })">Unblock</button>`}
+            <button type="button" class="sm-btn soft-danger" onclick="openDeleteTrial('${esc(t.device_id)}','${esc(activeLic?.serial_key || '')}','${esc(t.owner_name || activeLic?.customer_name || '')}')">🗑 Delete</button>
           </div>
         </div>`;
-    }).join('') || '<div class="card empty-state">No matching devices found.</div>';
+    }).join('') || `<div class="card empty-state">No matching devices found.<br/><button type="button" class="sm-btn out" style="margin-top:10px;" onclick="resetAllFilters('trial')">Clear filters</button></div>`;
 
     // Licenses filtering
     const lq = (licSearch.value || '').trim().toLowerCase();
+    document.getElementById('licClear').classList.toggle('show', lq.length > 0);
     const filteredLicenses = cachedLicenses.filter(l => {
       if (statusFilter !== 'all' && l.status !== statusFilter) return false;
       if (!lq) return true;
@@ -1736,7 +1889,7 @@
             const waCodeUrl = buildWhatsAppCodeOnlyUrl(l.serial_key, dispPhone);
             return `
               <tr>
-                <td><span class="code">${esc(l.serial_key)}</span></td>
+                <td><span class="code copyable" title="Click to copy key" onclick="copyStr('${esc(l.serial_key)}')">${esc(l.serial_key)}</span></td>
                 <td>
                   <div class="td-name">${esc(dispName)}</div>
                   <div class="td-sub">
@@ -1748,25 +1901,25 @@
                 <td><span class="pill ${esc(l.status)}">${esc(l.status)}</span></td>
                 <td>
                   ${l.bound_device_id
-                    ? `<span class="code" style="font-size:0.77rem;">${esc(l.bound_device_id)}</span>`
+                    ? `<span class="code copyable" style="font-size:0.77rem;" title="Click to copy Device ID" onclick="copyStr('${esc(l.bound_device_id)}')">${esc(l.bound_device_id)}</span>`
                     : '<span class="td-sub">Unbound</span>'}
                 </td>
                 <td>
                   <div class="td-actions">
                     <a href="${waUrl}" target="_blank" rel="noopener" class="sm-btn wa">Msg</a>
                     <a href="${waCodeUrl}" target="_blank" rel="noopener" class="sm-btn teal">Code</a>
-                    <button type="button" class="sm-btn out" onclick="copyStr('${esc(l.serial_key)}')">Copy</button>
                     <button type="button" class="sm-btn out" onclick="openEdit('${esc(l.serial_key)}')">Edit</button>
                     ${l.status !== 'revoked'
-                      ? `<button type="button" class="sm-btn soft-danger" onclick="setLicStatus('${esc(l.serial_key)}','revoked')">Revoke</button>`
+                      ? `<button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','revoked')">Revoke</button>`
                       : `<button type="button" class="sm-btn blue" onclick="setLicStatus('${esc(l.serial_key)}','active')">Enable</button>`}
                     <button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','unused')">Unbind</button>
+                    <button type="button" class="sm-btn soft-danger" onclick="openDeleteLicense('${esc(l.serial_key)}','${esc(cleanName)}')">Delete</button>
                   </div>
                 </td>
               </tr>`;
           }).join('')}
         </tbody>
-      </table>` : '<div class="empty-state">No matching serial keys found.</div>';
+      </table>` : `<div class="empty-state">No matching serial keys found.<br/><button type="button" class="sm-btn out" style="margin-top:10px;" onclick="resetAllFilters('lic')">Clear filters</button></div>`;
 
     // Mobile Licenses Cards
     licList.innerHTML = filteredLicenses.map(l => {
@@ -1780,27 +1933,27 @@
       return `
         <div class="item-card">
           <div class="ic-top">
-            <span class="code">${esc(l.serial_key)}</span>
+            <span class="code copyable" title="Tap to copy key" onclick="copyStr('${esc(l.serial_key)}')">${esc(l.serial_key)}</span>
             <span class="pill ${esc(l.status)}">${esc(l.status)}</span>
           </div>
           <div class="ic-name">${esc(dispName)} • ₹${Number(l.price_inr || 399)}</div>
           <div class="ic-meta">
             ${dispPhone ? `📞 <a class="phone-link" href="tel:${esc(dispPhone)}">${esc(dispPhone)}</a><br/>` : ''}
             ${dispPlace ? `${esc(dispPlace)}<br/>` : ''}
-            ${l.bound_device_id ? `🔗 Bound: <span class="code" style="font-size:0.75rem;">${esc(l.bound_device_id)}</span>` : '⏳ Not bound to a device yet'}
+            ${l.bound_device_id ? `🔗 Bound: <span class="code copyable" style="font-size:0.75rem;" onclick="copyStr('${esc(l.bound_device_id)}')">${esc(l.bound_device_id)}</span>` : '⏳ Not bound to a device yet'}
           </div>
           <div class="ic-actions">
             <a href="${waUrl}" target="_blank" rel="noopener" class="sm-btn wa">📲 Msg</a>
             <a href="${waCodeUrl}" target="_blank" rel="noopener" class="sm-btn teal">🔑 Code</a>
-            <button type="button" class="sm-btn out" onclick="copyStr('${esc(l.serial_key)}')">Copy</button>
             <button type="button" class="sm-btn out" onclick="openEdit('${esc(l.serial_key)}')">Edit</button>
             ${l.status !== 'revoked'
-              ? `<button type="button" class="sm-btn soft-danger" onclick="setLicStatus('${esc(l.serial_key)}','revoked')">Revoke</button>`
+              ? `<button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','revoked')">Revoke</button>`
               : `<button type="button" class="sm-btn blue" onclick="setLicStatus('${esc(l.serial_key)}','active')">Enable</button>`}
             <button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','unused')">Unbind</button>
+            <button type="button" class="sm-btn soft-danger" onclick="openDeleteLicense('${esc(l.serial_key)}','${esc(cleanName)}')">🗑 Delete</button>
           </div>
         </div>`;
-    }).join('') || '<div class="card empty-state">No matching serial keys found.</div>';
+    }).join('') || `<div class="card empty-state">No matching serial keys found.<br/><button type="button" class="sm-btn out" style="margin-top:10px;" onclick="resetAllFilters('lic')">Clear filters</button></div>`;
   }
 
   function exportCsv() {
