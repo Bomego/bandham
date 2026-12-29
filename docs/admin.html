@@ -517,7 +517,7 @@
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
               <div>
                 <label data-ml="തുക (₹)" data-en="Price (₹)">തുക (₹)</label>
-                <input id="cPrice" type="number" value="650" />
+                <input id="cPrice" type="number" value="399" />
               </div>
               <div>
                 <label data-ml="ദിവസം (0=Life)" data-en="Days (0=Life)">ദിവസം (0=Life)</label>
@@ -783,7 +783,7 @@
     const unused = cachedLicenses.filter(l => l.status === 'unused');
     const revoked = cachedLicenses.filter(l => l.status === 'revoked');
     const blocked = cachedTrials.filter(t => t.status === 'blocked');
-    const revenue = active.reduce((sum, l) => sum + (Number(l.price_inr) || 650), 0);
+    const revenue = active.reduce((sum, l) => sum + (Number(l.price_inr) || 399), 0);
     const scans = cachedTrials.reduce((sum, t) => sum + (Number(t.scans_used) || 0), 0);
 
     document.getElementById('kpiRevenue').textContent = `₹${revenue.toLocaleString('en-IN')}`;
@@ -821,7 +821,7 @@
         customerName: name,
         customerPhone: phone,
         notes: cNotes.value.trim(),
-        priceInr: Number(cPrice.value || 650),
+        priceInr: Number(cPrice.value || 399),
         daysValid: Number(cDays.value || 0),
       });
       const key = data.license.serial_key;
@@ -867,7 +867,7 @@
     document.getElementById('eName').value = lic.customer_name || '';
     document.getElementById('ePhone').value = lic.customer_phone || '';
     document.getElementById('eNotes').value = lic.notes || '';
-    document.getElementById('ePrice').value = lic.price_inr || 650;
+    document.getElementById('ePrice').value = lic.price_inr || 399;
     document.getElementById('editModal').classList.add('open');
   }
 
@@ -880,7 +880,7 @@
       customerName: document.getElementById('eName').value.trim(),
       customerPhone: document.getElementById('ePhone').value.trim(),
       notes: document.getElementById('eNotes').value.trim(),
-      priceInr: Number(document.getElementById('ePrice').value || 650),
+      priceInr: Number(document.getElementById('ePrice').value || 399),
     });
     closeEdit();
     await saveAndLoad();
@@ -946,7 +946,7 @@
             <span class="code">${esc(l.serial_key)}</span>
             <span class="pill ${esc(l.status)}">${esc(l.status)}</span>
           </div>
-          <div class="ic-name">${esc(dispName)} • ₹${Number(l.price_inr || 650)}</div>
+          <div class="ic-name">${esc(dispName)} • ₹${Number(l.price_inr || 399)}</div>
           <div class="ic-meta">
             ${dispPhone ? `📞 <a href="tel:${esc(dispPhone)}">${esc(dispPhone)}</a><br/>` : ''}
             ${dispPlace ? `${esc(dispPlace)}<br/>` : ''}
@@ -974,7 +974,7 @@
     const rows = [['Type', 'SerialKey', 'Status', 'DeviceID', 'Name', 'Phone', 'PlaceOrModel', 'PriceINR', 'ScansUsed', 'Date']];
     cachedLicenses.forEach(l => rows.push([
       'LICENSE', l.serial_key, l.status, l.bound_device_id || '',
-      l.customer_name || '', l.customer_phone || '', l.notes || '', l.price_inr || 650, '', (l.activated_at || l.created_at || '').slice(0, 10)
+      l.customer_name || '', l.customer_phone || '', l.notes || '', l.price_inr || 399, '', (l.activated_at || l.created_at || '').slice(0, 10)
     ]));
     cachedTrials.forEach(t => rows.push([
       'DEVICE', '', t.status, t.device_id,
