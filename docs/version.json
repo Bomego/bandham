@@ -1,9 +1,9 @@
 {
-  "latestBuildNumber": 8,
-  "versionName": "1.2.1",
-  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.2.1/BANDHAM-release.apk",
+  "latestBuildNumber": 9,
+  "versionName": "1.2.2",
+  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.2.2/BANDHAM-release.apk",
   "portalUrl": "https://bomego.github.io/bandham/",
-  "notesMl": "ഇടതുവശത്തെ BANDHAM ലോഗോയിൽ യൂസർ വിവരങ്ങളും Sign Out ഓപ്ഷനും, മൃദുവായ button press ആനിമേഷൻ, Lifetime Active ആനിമേഷൻ Certificate Popup (Device ID & Serial Key), വേഗത്തിലുള്ള App Open, Live Flowing Kerala Hills wave, മെച്ചപ്പെട്ട മലയാളം AI സ്കാനർ (10 ട്രയൽ / 100 ലൈസൻസ് സ്കാനുകൾ, സെർവർ തിരക്കിന് ക്രെഡിറ്റ് ഓട്ടോ-റീഫണ്ട്), Already Activated ഡിസ്പ്ലേ.",
-  "notesEn": "Top-left BANDHAM logo opens User Details & Sign Out sheet, tactile button press feel across menus and nav, animated Lifetime Active certificate popup (Device ID & Serial Key), instant app startup, live gently animated Kerala Hills footer wave, upgraded Malayalam AI scanner (10 trial / 100 licensed scans, auto-refund when servers are busy), and clean Already Activated status for paid devices.",
+  "notesMl": "പുതിയ വില ₹399/- (Lifetime License, 100 AI സ്കാനുകൾ ഉൾപ്പെടെ • 3-Day ട്രയൽ 10 സ്കാനുകൾ), സ്കാൻ ഫോട്ടോ Highlight ഓട്ടോ-ഫിക്സും 1-Tap Re-Highlight ബട്ടണും (0 ക്രെഡിറ്റ്), ആപ്പ് തുറക്കുമ്പോൾ Activation വിൻഡോ ഫ്ലാഷ് പൂർണ്ണമായും ഒഴിവാക്കി.",
+  "notesEn": "New lifetime price ₹399/- (includes 100 AI scans • 10 free trial scans), auto-healed scanned photo row highlight with 1-tap Re-Highlight button (0 credits), and zero startup activation-window flash for licensed users.",
   "forceUpdate": false
 }
