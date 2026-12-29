@@ -899,7 +899,7 @@
 
     trialList.innerHTML = filteredTrials.map(t => {
       const hasInfo = t.owner_name || t.owner_phone || t.owner_address;
-      const maxScans = cachedLicenses.some(l => l.bound_device_id === t.device_id && l.status === 'active') ? (t.scan_limit || 500) : 60;
+      const maxScans = cachedLicenses.some(l => l.bound_device_id === t.device_id && l.status === 'active') ? (t.scan_limit || 100) : 10;
       return `
         <div class="item-card">
           <div class="ic-top">
