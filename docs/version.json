@@ -1,9 +1,9 @@
 {
-  "latestBuildNumber": 9,
-  "versionName": "1.2.2",
-  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.2.2/BANDHAM-release.apk",
+  "latestBuildNumber": 10,
+  "versionName": "1.2.3",
+  "downloadUrl": "https://github.com/Bomego/bandham/releases/download/v1.2.3/BANDHAM-release.apk",
   "portalUrl": "https://bomego.github.io/bandham/",
-  "notesMl": "പുതിയ വില ₹399/- (Lifetime License, 100 AI സ്കാനുകൾ ഉൾപ്പെടെ • 3-Day ട്രയൽ 10 സ്കാനുകൾ), സ്കാൻ ഫോട്ടോ Highlight ഓട്ടോ-ഫിക്സും 1-Tap Re-Highlight ബട്ടണും (0 ക്രെഡിറ്റ്), ആപ്പ് തുറക്കുമ്പോൾ Activation വിൻഡോ ഫ്ലാഷ് പൂർണ്ണമായും ഒഴിവാക്കി.",
-  "notesEn": "New lifetime price ₹399/- (includes 100 AI scans • 10 free trial scans), auto-healed scanned photo row highlight with 1-tap Re-Highlight button (0 credits), and zero startup activation-window flash for licensed users.",
+  "notesMl": "ലഭിച്ച സംഭാവനയിൽ (Menu 1) പുതിയ Kerala Heritage ഡിസൈനിലുള്ള Ledger 1, 2, 3 (പേര് മാറ്റാം, പുതിയത് ചേർക്കാം, 2-സ്റ്റെപ്പ് മുന്നറിയിപ്പോടെ ഡിലീറ്റ് ചെയ്യാം, മുഴുവൻ പേജും/തിരഞ്ഞെടുത്തവയും ഒരുമിച്ച് മാറ്റാം), വലിയ സ്ക്രോൾ ലിസ്റ്റ് ഏരിയ (Search എപ്പോഴും മുകളിൽ തന്നെ), സ്കാൻ എഡിറ്റിംഗിൽ കീബോർഡ് തടസ്സവും ബ്ലിങ്കും പൂർണ്ണമായും ഒഴിവാക്കി.",
+  "notesEn": "Redesigned Kerala Heritage Ledgers (Ledger 1, 2, 3) in Menu 1 with rename, add, 2-step warning delete, and single/whole-page/bulk move, expanded scrolling list area with pinned Search bar, and flicker-free keyboard editing during notebook scanning.",
   "forceUpdate": false
 }
