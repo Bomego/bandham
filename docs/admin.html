@@ -1382,29 +1382,21 @@
     applyFilters();
   }
 
-  function openDeleteTrial(deviceId, linkedKey, displayName) {
-    pendingDelete = { kind: 'trial', deviceId, linkedKey: linkedKey || '' };
+  function openDeleteTrial(deviceId, displayName) {
+    pendingDelete = { kind: 'trial', deviceId };
     document.getElementById('delTitle').textContent = 'Delete Test Device?';
     document.getElementById('delMsg').innerHTML =
-      `This will permanently remove <strong>${esc(displayName || deviceId)}</strong> (<span class="code">${esc(deviceId)}</span>) from Devices &amp; Trials.<br/><br/>This cannot be undone.`;
-    const wrap = document.getElementById('delLinkedWrap');
-    const chk = document.getElementById('delLinkedChk');
-    chk.checked = false;
-    if (linkedKey) {
-      document.getElementById('delLinkedTxt').textContent = `Also delete linked serial key (${linkedKey})`;
-      wrap.classList.remove('hidden');
-    } else {
-      wrap.classList.add('hidden');
-    }
-    document.getElementById('delConfirmBtn').textContent = 'Delete Device';
+      `This removes only the unactivated test device <strong>${esc(displayName || deviceId)}</strong> (<span class="code">${esc(deviceId)}</span>).<br/><br/>Active licensed customer accounts are always protected and auto-restored on Sync.`;
+    document.getElementById('delLinkedWrap').classList.add('hidden');
+    document.getElementById('delConfirmBtn').textContent = 'Delete Test Device';
     document.getElementById('delModal').classList.add('open');
   }
 
   function openDeleteLicense(serialKey, displayName) {
     pendingDelete = { kind: 'license', serialKey };
-    document.getElementById('delTitle').textContent = 'Delete Serial Key?';
+    document.getElementById('delTitle').textContent = 'Delete Unused Key?';
     document.getElementById('delMsg').innerHTML =
-      `This will permanently remove serial key <span class="code">${esc(serialKey)}</span>${displayName && displayName !== '—' ? ` (<strong>${esc(displayName)}</strong>)` : ''}.<br/><br/>This cannot be undone.`;
+      `This removes the unbound serial key <span class="code">${esc(serialKey)}</span>${displayName && displayName !== '—' ? ` (<strong>${esc(displayName)}</strong>)` : ''}.<br/><br/>Active or bound customer keys cannot be deleted.`;
     document.getElementById('delLinkedWrap').classList.add('hidden');
     document.getElementById('delConfirmBtn').textContent = 'Delete Key';
     document.getElementById('delModal').classList.add('open');
@@ -1423,24 +1415,22 @@
     btn.textContent = 'Deleting...';
     try {
       if (pendingDelete.kind === 'trial') {
-        const delLinked = document.getElementById('delLinkedChk').checked;
         await callAdmin({
           action: 'admin_delete_trial',
           deviceId: pendingDelete.deviceId,
-          deleteBoundLicenses: delLinked,
         });
-        showToast(`Deleted device ${pendingDelete.deviceId}`);
+        showToast(`Deleted test device ${pendingDelete.deviceId}`);
       } else {
         await callAdmin({
           action: 'admin_delete_license',
           serialKey: pendingDelete.serialKey,
         });
-        showToast(`Deleted key ${pendingDelete.serialKey}`);
+        showToast(`Deleted unused key ${pendingDelete.serialKey}`);
       }
       closeDelete();
       await saveAndLoad();
     } catch (e) {
-      showToast(`Delete failed: ${e.message}`);
+      showToast(`Protected: ${e.message}`);
     } finally {
       btn.disabled = false;
       btn.textContent = oldTxt;
@@ -1811,7 +1801,9 @@
                     ${t.status !== 'blocked'
                       ? `<button type="button" class="sm-btn out" onclick="updTrial('${esc(t.device_id)}', { status: 'blocked' })">Block</button>`
                       : `<button type="button" class="sm-btn teal" onclick="updTrial('${esc(t.device_id)}', { status: 'trial' })">Unblock</button>`}
-                    <button type="button" class="sm-btn soft-danger" title="Delete test device" onclick="openDeleteTrial('${esc(t.device_id)}','${esc(activeLic?.serial_key || '')}','${esc(dispName === '—' ? '' : dispName)}')">Delete</button>
+                    ${!isLic
+                      ? `<button type="button" class="sm-btn soft-danger" title="Delete unactivated test device" onclick="openDeleteTrial('${esc(t.device_id)}','${esc(dispName === '—' ? '' : dispName)}')">Delete</button>`
+                      : `<span class="pill active" style="font-size:0.65rem;padding:4px 8px;" title="Online-linked active customer — protected from deletion">🔒 Protected</span>`}
                   </div>
                 </td>
               </tr>`;
@@ -1849,7 +1841,9 @@
             ${t.status !== 'blocked'
               ? `<button type="button" class="sm-btn out" onclick="updTrial('${esc(t.device_id)}', { status: 'blocked' })">Block</button>`
               : `<button type="button" class="sm-btn teal" onclick="updTrial('${esc(t.device_id)}', { status: 'trial' })">Unblock</button>`}
-            <button type="button" class="sm-btn soft-danger" onclick="openDeleteTrial('${esc(t.device_id)}','${esc(activeLic?.serial_key || '')}','${esc(t.owner_name || activeLic?.customer_name || '')}')">🗑 Delete</button>
+            ${!isLic
+              ? `<button type="button" class="sm-btn soft-danger" onclick="openDeleteTrial('${esc(t.device_id)}','${esc(t.owner_name || activeLic?.customer_name || '')}')">🗑 Delete</button>`
+              : `<span class="pill active" style="font-size:0.68rem;">🔒 Protected</span>`}
           </div>
         </div>`;
     }).join('') || `<div class="card empty-state">No matching devices found.<br/><button type="button" class="sm-btn out" style="margin-top:10px;" onclick="resetAllFilters('trial')">Clear filters</button></div>`;
@@ -1913,7 +1907,9 @@
                       ? `<button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','revoked')">Revoke</button>`
                       : `<button type="button" class="sm-btn blue" onclick="setLicStatus('${esc(l.serial_key)}','active')">Enable</button>`}
                     <button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','unused')">Unbind</button>
-                    <button type="button" class="sm-btn soft-danger" onclick="openDeleteLicense('${esc(l.serial_key)}','${esc(cleanName)}')">Delete</button>
+                    ${l.status !== 'active' && !l.bound_device_id
+                      ? `<button type="button" class="sm-btn soft-danger" onclick="openDeleteLicense('${esc(l.serial_key)}','${esc(cleanName)}')">Delete</button>`
+                      : `<span class="pill active" style="font-size:0.65rem;padding:4px 8px;" title="Active/bound customer key — protected from deletion">🔒 Protected</span>`}
                   </div>
                 </td>
               </tr>`;
@@ -1950,7 +1946,9 @@
               ? `<button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','revoked')">Revoke</button>`
               : `<button type="button" class="sm-btn blue" onclick="setLicStatus('${esc(l.serial_key)}','active')">Enable</button>`}
             <button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','unused')">Unbind</button>
-            <button type="button" class="sm-btn soft-danger" onclick="openDeleteLicense('${esc(l.serial_key)}','${esc(cleanName)}')">🗑 Delete</button>
+            ${l.status !== 'active' && !l.bound_device_id
+              ? `<button type="button" class="sm-btn soft-danger" onclick="openDeleteLicense('${esc(l.serial_key)}','${esc(cleanName)}')">🗑 Delete</button>`
+              : `<span class="pill active" style="font-size:0.68rem;">🔒 Protected</span>`}
           </div>
         </div>`;
     }).join('') || `<div class="card empty-state">No matching serial keys found.<br/><button type="button" class="sm-btn out" style="margin-top:10px;" onclick="resetAllFilters('lic')">Clear filters</button></div>`;
