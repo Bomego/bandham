@@ -1,625 +1,1260 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="theme-color" content="#102926" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="icon" type="image/png" href="assets/bandham-logo.png" />
   <link rel="apple-touch-icon" href="assets/bandham-logo.png" />
-  <title>BOMEGO Admin — Mobile Control Console</title>
+  <title>BOMEGO Admin Console — BANDHAM</title>
   <style>
     :root {
       color-scheme: light;
-      --navy: #0f172a;
-      --navy-deep: #0b132b;
-      --sapphire: #1d4ed8;
-      --sapphire-bright: #2563eb;
-      --sapphire-soft: #eff6ff;
-      --mint: #059669;
-      --mint-bg: #ecfdf5;
-      --mint-border: #a7f3d0;
-      --amber: #d97706;
-      --amber-bg: #fffbeb;
-      --canvas: #f2f5fa;
-      --card: #ffffff;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafb;
+      --sidebar: #0e2421;
+      --sidebar-hover: rgba(255, 255, 255, 0.08);
+      --sidebar-active: rgba(200, 155, 79, 0.22);
+      --teal: #143d38;
+      --teal-bright: #0d7a69;
+      --teal-soft: #e9f5f2;
+      --gold: #c89b4f;
+      --gold-dark: #9c722c;
+      --gold-soft: #fbf4e4;
       --ink: #0f172a;
+      --ink-2: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
-      --wa: #16a34a;
+      --border-soft: #eef2f6;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
       --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --wa: #16a34a;
+      --radius: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 8px 28px rgba(14, 36, 33, 0.08);
+      --shadow-lg: 0 20px 50px rgba(14, 36, 33, 0.18);
     }
 
     * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
+      padding: 0;
+      min-height: 100%;
       width: 100%;
-      max-width: 100%;
       overflow-x: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
-      background: var(--canvas);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky FinTech Top Bar */
-    .topbar {
-      background: var(--navy);
-      color: #ffffff;
+    .hidden { display: none !important; }
+
+    /* ============================================================
+       LOGIN VIEW (Centered Luxury SaaS Gate)
+       ============================================================ */
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(200, 155, 79, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(13, 122, 105, 0.16) 0%, transparent 44%),
+        var(--bg);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .login-brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1.5px solid #e7d4af;
+      background: #fff;
+      padding: 2px;
+      box-shadow: 0 4px 12px rgba(14, 36, 33, 0.08);
+    }
+    .login-brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--teal);
+    }
+    .login-brand span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid #ead5aa;
+      margin-top: 2px;
+    }
+    .login-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .login-sub {
+      margin: 0 0 18px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       APP SHELL (Desktop Sidebar + Mobile Bottom Nav)
+       ============================================================ */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar (Desktop >= 960px) */
+    .sidebar {
+      display: none;
+      width: 256px;
+      flex-shrink: 0;
+      background: var(--sidebar);
+      color: #f8fafc;
+      flex-direction: column;
+      padding: 20px 14px;
       position: sticky;
       top: 0;
-      z-index: 30;
-      padding: 10px 14px;
-      border-bottom: 1px solid #1e293b;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+      height: 100vh;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    @media (min-width: 960px) {
+      .sidebar { display: flex; }
+    }
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+    .sb-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #fff;
+      padding: 2px;
+      border: 1px solid rgba(200, 155, 79, 0.6);
+    }
+    .sb-brand .t {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .sb-brand .s {
+      font-size: 0.72rem;
+      color: #e4c687;
+      font-weight: 600;
+    }
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .sb-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.16s, color 0.16s;
+    }
+    .sb-item:hover {
+      background: var(--sidebar-hover);
+      color: #ffffff;
+    }
+    .sb-item.active {
+      background: var(--sidebar-active);
+      color: #f6dfad;
+      box-shadow: inset 3px 0 0 var(--gold);
+    }
+    .sb-item .badge {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sb-item.active .badge {
+      background: rgba(200, 155, 79, 0.3);
+      color: #fff8e7;
+    }
+    .sb-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Main Content Column */
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    @media (min-width: 960px) {
+      .topbar { padding: 14px 28px; }
     }
     .topbar-inner {
-      max-width: 920px;
-      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      max-width: 1280px;
+      margin: 0 auto;
     }
-    .brand {
+    .tb-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
-    .brand img {
+    .tb-mobile-logo {
       width: 34px;
       height: 34px;
       border-radius: 10px;
+      border: 1px solid #e2cfa9;
       background: #fff;
       padding: 2px;
       flex-shrink: 0;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
+    @media (min-width: 960px) {
+      .tb-mobile-logo { display: none; }
+    }
+    .tb-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .brand p {
-      margin: 0;
-      font-size: 0.72rem;
-      color: #93c5fd;
-    }
-    .top-btns {
+    .tb-status {
+      font-size: 0.75rem;
+      color: var(--green);
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
       flex-shrink: 0;
     }
-    .t-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 0.76rem;
+    .tb-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s;
     }
-    .t-btn.accent {
-      background: var(--sapphire-bright);
-      border-color: var(--sapphire-bright);
+    .icon-pill:hover {
+      background: var(--surface-soft);
+      border-color: #cbd5e1;
+      color: var(--ink);
+    }
+    .icon-pill.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .icon-pill.primary:hover {
+      background: #1b524b;
     }
 
-    .wrap {
-      max-width: 920px;
+    /* Main Workspace Padding */
+    .workspace {
+      max-width: 1280px;
+      width: 100%;
       margin: 0 auto;
-      padding: 14px 12px 92px;
+      padding: 16px 14px 96px;
+    }
+    @media (min-width: 960px) {
+      .workspace { padding: 24px 28px 40px; }
     }
 
-    /* Login Gate Card */
-    .login-card {
-      max-width: 440px;
-      margin: 24px auto;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px 18px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-    }
-    .login-card h2 {
-      margin: 0 0 6px;
-      font-size: 1.15rem;
-      color: var(--navy);
-    }
-    .login-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin: 0 0 14px;
-    }
-
+    /* Inputs & Buttons */
     label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--muted);
       margin: 10px 0 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
     input, select {
       width: 100%;
-      padding: 11px 12px;
-      font-size: 0.95rem;
-      border: 1px solid #cbd5e1;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      border: 1px solid #d4dce6;
       border-radius: 11px;
       background: #ffffff;
       color: var(--ink);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input:focus {
+    input:focus, select:focus {
       outline: none;
-      border-color: var(--sapphire-bright);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      border-color: var(--teal-bright);
+      box-shadow: 0 0 0 3px rgba(13, 122, 105, 0.12);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       width: 100%;
       border: none;
       border-radius: 12px;
       padding: 12px 16px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--sapphire), var(--sapphire-bright));
+      background: linear-gradient(135deg, var(--teal), var(--teal-bright));
       color: #ffffff;
-      margin-top: 12px;
+      margin-top: 14px;
+      transition: transform 0.12s, box-shadow 0.15s, opacity 0.15s;
+      box-shadow: 0 6px 16px rgba(14, 61, 56, 0.18);
     }
+    .btn:hover { opacity: 0.96; }
+    .btn:active { transform: scale(0.985); }
     .btn.sec {
-      background: #f8fafc;
-      color: var(--navy);
-      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      box-shadow: none;
     }
-    .btn.wa { background: var(--wa); }
-    .btn.teal { background: #0f766e; }
-    .btn.danger { background: var(--danger); }
+    .btn.gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      box-shadow: 0 6px 16px rgba(156, 114, 44, 0.24);
+    }
 
     .sm-btn {
       border: none;
       border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 0.8rem;
+      padding: 7px 11px;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
       color: #ffffff;
-      background: var(--navy);
+      background: var(--teal);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.14s, transform 0.1s;
     }
-    .sm-btn.blue { background: var(--sapphire); }
+    .sm-btn:hover { opacity: 0.92; }
+    .sm-btn:active { transform: scale(0.97); }
     .sm-btn.wa { background: var(--wa); }
     .sm-btn.teal { background: #0f766e; }
+    .sm-btn.blue { background: var(--blue); }
     .sm-btn.danger { background: var(--danger); }
-    .sm-btn.out {
-      background: #f8fafc;
-      color: var(--navy);
-      border: 1px solid #cbd5e1;
+    .sm-btn.soft-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
     }
+    .sm-btn.out {
+      background: var(--surface);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+    .sm-btn.out:hover { background: var(--surface-soft); }
 
-    /* 2x2 Mobile KPI Grid */
-    .kpis {
+    /* KPI Grid */
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    @media (min-width: 720px) {
-      .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (min-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     }
     .kpi {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 13px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
     }
-    .kpi.dark {
-      background: linear-gradient(145deg, #0f172a, #1e3a8a);
-      border-color: #1e40af;
+    .kpi.hero {
+      background: linear-gradient(145deg, #102e2a 0%, #174942 100%);
+      border-color: rgba(200, 155, 79, 0.45);
       color: #ffffff;
     }
-    .kpi .lbl { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
-    .kpi.dark .lbl { color: #bfdbfe; }
-    .kpi .val { font-size: 1.38rem; font-weight: 800; margin-top: 3px; }
-    .kpi .sub { font-size: 0.74rem; color: var(--mint); font-weight: 600; margin-top: 2px; }
-    .kpi.dark .sub { color: #e0f2fe; }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-lbl {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .kpi.hero .kpi-lbl { color: #d5e6e1; }
+    .kpi-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+    }
+    .kpi.hero .kpi-ico {
+      background: rgba(200, 155, 79, 0.22);
+      border-color: rgba(231, 197, 130, 0.4);
+    }
+    .kpi-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+    .kpi.hero .kpi-sub { color: #f3d59b; }
+
+    /* Two-column Desktop Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1040px) {
+      .overview-grid { grid-template-columns: 1.45fr 1fr; }
+    }
 
     /* Section Card */
     .card {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 14px;
+      border-radius: var(--radius);
+      padding: 18px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 14px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
     }
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 1.02rem;
-      color: var(--navy);
+    .card-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
     }
+    .card-head p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 6px;
+      gap: 2px 12px;
     }
-    @media (min-width: 680px) {
-      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* Filter Chips */
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 760px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .toolbar .search-wrap { max-width: 360px; flex: 1; }
+    }
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .search-wrap .s-ico {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-wrap input {
+      padding-left: 36px;
+      background: var(--surface-soft);
+    }
+
     .chips {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin: 8px 0 10px;
+      padding-bottom: 2px;
     }
     .chip {
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--muted);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.79rem;
+      padding: 6px 14px;
+      font-size: 0.78rem;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
+      transition: all 0.14s;
     }
+    .chip:hover { border-color: #cbd5e1; color: var(--ink); }
     .chip.active {
-      background: var(--navy);
+      background: var(--teal);
       color: #ffffff;
-      border-color: var(--navy);
+      border-color: var(--teal);
     }
 
-    /* Mobile List Cards (No awkward side-scrolling tables!) */
-    .item-list {
+    /* Status Pill */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .pill.active { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .pill.unused { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .pill.revoked, .pill.blocked { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .pill.trial { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Usage Progress Bar */
+    .prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 118px;
+    }
+    .prog-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--teal-bright);
+    }
+    .prog-fill.warn { background: #d97706; }
+    .prog-fill.full { background: var(--danger); }
+    .prog-txt {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    /* Desktop Data Table */
+    .table-wrap {
+      display: none;
+      overflow-x: auto;
+    }
+    @media (min-width: 860px) {
+      .table-wrap { display: block; }
+      .mobile-list { display: none !important; }
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    thead th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    tbody td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: #fafcfd; }
+    tbody tr:last-child td { border-bottom: none; }
+    .td-name { font-weight: 700; color: var(--ink); }
+    .td-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .td-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    a.phone-link { color: var(--teal-bright); text-decoration: none; font-weight: 600; }
+
+    /* Mobile Cards */
+    .mobile-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .item-card {
-      background: #f8fafc;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 15px;
+      padding: 13px;
+      box-shadow: var(--shadow-sm);
     }
     .ic-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
     }
-    .code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--sapphire);
-      word-break: break-all;
-    }
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-    .pill.active { background: var(--mint-bg); color: var(--mint); }
-    .pill.unused { background: #fef3c7; color: #92400e; }
-    .pill.revoked, .pill.blocked { background: #fee2e2; color: var(--danger); }
-    .pill.trial { background: var(--sapphire-soft); color: var(--sapphire); }
-
     .ic-name {
       font-size: 0.96rem;
       font-weight: 700;
-      color: var(--navy);
-      margin-top: 6px;
+      color: var(--ink);
+      margin-top: 8px;
     }
     .ic-meta {
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 2px;
-      line-height: 1.4;
-      word-break: break-word;
+      margin-top: 3px;
+      line-height: 1.45;
     }
-    .ic-meta a { color: var(--sapphire); text-decoration: none; font-weight: 600; }
     .ic-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px solid #e2e8f0;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
     }
 
-    /* Sticky Bottom Mobile Navigation Bar */
+    /* Quick Action Tile on Overview */
+    .quick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+    .quick-row:last-child { margin-bottom: 0; }
+    .qr-title { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+    .qr-sub { font-size: 0.76rem; color: var(--muted); }
+
+    /* Mobile Bottom Navigation */
     .bottom-nav {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      background: rgba(14, 36, 33, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(200, 155, 79, 0.35);
+      border-radius: 20px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px 8px;
+      padding: 6px 6px;
       z-index: 35;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 12px 30px rgba(14, 36, 33, 0.28);
+    }
+    @media (min-width: 960px) {
+      .bottom-nav { display: none !important; }
     }
     .bnav-btn {
       border: none;
       background: transparent;
-      color: var(--muted);
-      font-size: 0.72rem;
+      color: #a9bdb8;
+      font-size: 0.7rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 4px 2px;
+      padding: 6px 4px;
+      border-radius: 14px;
       cursor: pointer;
+      transition: background 0.15s, color 0.15s;
     }
-    .bnav-btn span.ico {
-      font-size: 1.15rem;
-      padding: 2px 12px;
-      border-radius: 999px;
-    }
+    .bnav-btn .ico { font-size: 1.12rem; line-height: 1; }
     .bnav-btn.active {
-      color: var(--sapphire);
+      background: rgba(200, 155, 79, 0.22);
+      color: #f6dfad;
       font-weight: 700;
     }
-    .bnav-btn.active span.ico {
-      background: var(--sapphire-soft);
+
+    /* Created Key Banner */
+    .created-banner {
+      background: var(--green-bg);
+      border: 1.5px solid var(--green-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
     }
 
-    .hidden { display: none !important; }
-    .status-line {
-      font-size: 0.83rem;
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--sidebar);
+      color: #fffaf0;
+      border: 1px solid rgba(200, 155, 79, 0.5);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
       font-weight: 600;
-      margin: 6px 0 12px;
-      color: var(--sapphire);
+      box-shadow: var(--shadow-lg);
+      z-index: 80;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
     }
+    .toast.show { transform: translateX(-50%) translateY(0); }
 
     /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(14, 36, 33, 0.54);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      z-index: 50;
+      padding: 16px;
+      z-index: 60;
     }
     .modal-bg.open { display: flex; }
     .modal-box {
-      background: #ffffff;
-      border-radius: 18px;
+      background: var(--surface);
+      border-radius: 20px;
       max-width: 440px;
       width: 100%;
-      padding: 18px;
+      padding: 22px;
       border: 1px solid var(--border);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--shadow-lg);
     }
-    .modal-box h3 { margin: 0 0 8px; color: var(--navy); }
+    .modal-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--ink); }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Copied!</div>
+
+  <!-- ============================================================
+       1. LOGIN VIEW
+       ============================================================ -->
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
         <img src="assets/bandham-logo.png" alt="BANDHAM" />
         <div>
           <h1>BOMEGO Admin</h1>
-          <p id="topSub">Mobile Owner Console</p>
+          <span>BANDHAM v1.2.3 • Owner Console</span>
         </div>
       </div>
-      <div class="top-btns">
-        <button type="button" class="t-btn" onclick="toggleLang()" id="btnLang">English</button>
-        <button type="button" class="t-btn accent hidden" onclick="saveAndLoad()" id="btnRefresh">↻ Sync</button>
-        <button type="button" class="t-btn hidden" onclick="lockConsole()" id="btnLock">🔒</button>
-      </div>
-    </div>
-  </header>
 
-  <!-- Step 1: Mobile Admin Login -->
-  <main class="wrap">
-    <section id="loginView" class="login-card">
-      <h2 data-ml="🔐 BOMEGO ഓണർ ലോഗിൻ" data-en="🔐 BOMEGO Owner Login">🔐 BOMEGO ഓണർ ലോഗിൻ</h2>
-      <p class="login-sub" data-ml="നിങ്ങളുടെ Admin Secret പാസ്‌വേഡ് നൽകി മൊബൈലിൽ നിന്ന് കസ്റ്റമേഴ്സിനെയും Serial Key-കളും നിയന്ത്രിക്കാം." data-en="Enter your Admin Secret password to manage customers, trials, and serial keys from your phone.">
-        നിങ്ങളുടെ Admin Secret പാസ്‌വേഡ് നൽകി മൊബൈലിൽ നിന്ന് കസ്റ്റമേഴ്സിനെയും Serial Key-കളും നിയന്ത്രിക്കാം.
+      <h2 data-en="Sign in to Console" data-ml="കൺസോളിൽ ലോഗിൻ ചെയ്യുക">Sign in to Console</h2>
+      <p class="login-sub" data-en="Manage customer licenses, free trials, scan quotas, and WhatsApp activation codes." data-ml="കസ്റ്റമർ ലൈസൻസുകൾ, ട്രയലുകൾ, സ്കാൻ പരിധികൾ, WhatsApp കീകൾ എന്നിവ നിയന്ത്രിക്കാം.">
+        Manage customer licenses, free trials, scan quotas, and WhatsApp activation codes.
       </p>
 
-      <label data-ml="Admin Secret (രഹസ്യ പാസ്‌വേഡ്)" data-en="Admin Secret Password">Admin Secret (രഹസ്യ പാസ്‌വേഡ്)</label>
+      <label data-en="Admin Secret Password" data-ml="Admin Secret പാസ്‌വേഡ്">Admin Secret Password</label>
       <div style="display:flex; gap:8px; align-items:center;">
-        <input id="adminSec" type="password" autocomplete="current-password" placeholder="Enter LICENSE_ADMIN_SECRET" style="flex:1;" />
-        <button type="button" class="sm-btn out" style="padding:11px 12px;" onclick="toggleSecret()" id="btnShowSec">Show</button>
+        <input id="adminSec" type="password" autocomplete="current-password" placeholder="Enter LICENSE_ADMIN_SECRET" style="flex:1;" onkeydown="if(event.key==='Enter') saveAndLoad();" />
+        <button type="button" class="sm-btn out" style="padding:11px 13px;" onclick="toggleSecret()" id="btnShowSec">Show</button>
       </div>
 
-      <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-weight:500; color:var(--ink);">
-        <input id="rememberMe" type="checkbox" checked style="width:18px; height:18px; margin:0;" />
-        <span data-ml="ഈ ഫോണിൽ ഓർത്തിരിക്കുക (Quick Open)" data-en="Remember on this phone (Quick Open)">ഈ ഫോണിൽ ഓർത്തിരിക്കുക (Quick Open)</span>
+      <label style="display:flex; align-items:center; gap:9px; margin-top:14px; font-weight:500; text-transform:none; letter-spacing:0; color:var(--ink-2); cursor:pointer;">
+        <input id="rememberMe" type="checkbox" checked style="width:17px; height:17px; margin:0; accent-color:var(--teal);" />
+        <span data-en="Remember on this device for quick access" data-ml="വേഗത്തിൽ തുറക്കാൻ ഈ ഉപകരണത്തിൽ ഓർത്തിരിക്കുക">Remember on this device for quick access</span>
       </label>
 
-      <details style="margin-top:12px; font-size:0.8rem; color:var(--muted);">
-        <summary style="cursor:pointer;" data-ml="Advanced Connection (Supabase)" data-en="Advanced Connection (Supabase)">Advanced Connection (Supabase)</summary>
+      <details style="margin-top:14px; font-size:0.78rem; color:var(--muted);">
+        <summary style="cursor:pointer; font-weight:600;" data-en="Advanced connection settings" data-ml="Advanced Connection (Supabase)">Advanced connection settings</summary>
         <label>Supabase Project URL</label>
         <input id="sbUrl" />
         <label>Supabase Anon Key</label>
         <input id="sbAnon" type="password" />
       </details>
 
-      <button type="button" class="btn" onclick="saveAndLoad()" data-ml="🔓 ലോഗിൻ ചെയ്ത് ലോഡ് ചെയ്യുക" data-en="🔓 Unlock &amp; Load Console">🔓 ലോഗിൻ ചെയ്ത് ലോഡ് ചെയ്യുക</button>
-      <p id="loginErr" style="color:var(--danger); font-size:0.84rem; font-weight:600; margin:10px 0 0;"></p>
-    </section>
+      <button type="button" class="btn" onclick="saveAndLoad()" data-en="Unlock Admin Console →" data-ml="🔓 ലോഗിൻ ചെയ്ത് തുറക്കുക">Unlock Admin Console →</button>
+      <p id="loginErr" style="color:var(--danger); font-size:0.84rem; font-weight:600; margin:12px 0 0;"></p>
+    </div>
+  </div>
 
-    <!-- Step 2: Unlocked Console Views -->
-    <section id="consoleView" class="hidden">
-      <div class="status-line" id="onlineStatus"></div>
+  <!-- ============================================================
+       2. AUTHENTICATED APP SHELL
+       ============================================================ -->
+  <div id="consoleView" class="app-shell hidden">
 
-      <!-- Tab 1: Overview & Quick Create -->
-      <div id="tabCreate">
-        <div class="kpis">
-          <div class="kpi dark">
-            <div class="lbl" data-ml="💰 ആകെ വരുമാനം" data-en="💰 Active Revenue">💰 ആകെ വരുമാനം</div>
-            <div class="val" id="kpiRevenue">₹0</div>
-            <div class="sub" id="kpiActiveCount">0 Active Keys</div>
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <img src="assets/bandham-logo.png" alt="BANDHAM" />
+        <div>
+          <div class="t">BOMEGO Admin</div>
+          <div class="s">BANDHAM v1.2.3</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <button type="button" class="sb-item active" data-tab="Overview" onclick="switchTab('Overview')">
+          <span>📊</span>
+          <span data-en="Overview &amp; Create" data-ml="ഓവർവ്യൂ &amp; കീ">Overview &amp; Create</span>
+        </button>
+        <button type="button" class="sb-item" data-tab="Devices" onclick="switchTab('Devices')">
+          <span>📱</span>
+          <span data-en="Devices &amp; Trials" data-ml="ഫോണുകൾ &amp; ട്രയൽ">Devices &amp; Trials</span>
+          <span class="badge" id="navCntDevices">0</span>
+        </button>
+        <button type="button" class="sb-item" data-tab="Keys" onclick="switchTab('Keys')">
+          <span>🔑</span>
+          <span data-en="Serial Keys" data-ml="Serial കീകൾ">Serial Keys</span>
+          <span class="badge" id="navCntKeys">0</span>
+        </button>
+        <button type="button" class="sb-item" data-tab="Tools" onclick="switchTab('Tools')">
+          <span>🛠️</span>
+          <span data-en="Tools &amp; Export" data-ml="ടൂൾസ് &amp; CSV">Tools &amp; Export</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <button type="button" class="sb-item" onclick="exportCsv()">
+          <span>⬇</span>
+          <span data-en="Export CSV Report" data-ml="CSV ഡൗൺലോഡ്">Export CSV Report</span>
+        </button>
+        <button type="button" class="sb-item" onclick="toggleLang()">
+          <span>🌐</span>
+          <span id="sbLangLabel">Switch to മലയാളം</span>
+        </button>
+        <button type="button" class="sb-item" onclick="lockConsole()" style="color:#fca5a5;">
+          <span>🔒</span>
+          <span data-en="Lock Console" data-ml="ലോക്ക് ചെയ്യുക">Lock Console</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="tb-left">
+            <img class="tb-mobile-logo" src="assets/bandham-logo.png" alt="BANDHAM" />
+            <div style="min-width:0;">
+              <div class="tb-title" id="pageTitle">Overview &amp; Create</div>
+              <div class="tb-status"><span class="dot-live"></span><span id="onlineStatus">Connected</span></div>
+            </div>
           </div>
-          <div class="kpi">
-            <div class="lbl" data-ml="📱 ഇൻസ്റ്റാൾ ചെയ്തവർ" data-en="📱 Installed Phones">📱 ഇൻസ്റ്റാൾ ചെയ്തവർ</div>
-            <div class="val" id="kpiTrials">0</div>
-            <div class="sub" id="kpiBlocked">0 Blocked</div>
-          </div>
-          <div class="kpi">
-            <div class="lbl" data-ml="🔑 Unused Keys" data-en="🔑 Unused Keys">🔑 Unused Keys</div>
-            <div class="val" id="kpiUnused">0</div>
-            <div class="sub" id="kpiRevoked">0 Revoked</div>
-          </div>
-          <div class="kpi">
-            <div class="lbl" data-ml="🤖 ആകെ AI സ്കാൻ" data-en="🤖 Total AI Scans">🤖 ആകെ AI സ്കാൻ</div>
-            <div class="val" id="kpiScans">0</div>
-            <div class="sub" data-ml="എല്ലാ ഫോണുകളിലും" data-en="All devices">എല്ലാ ഫോണുകളിലും</div>
+          <div class="tb-actions">
+            <button type="button" class="icon-pill" onclick="toggleLang()" id="btnLang">മലയാളം</button>
+            <button type="button" class="icon-pill primary" onclick="saveAndLoad()">↻ <span data-en="Sync" data-ml="സിങ്ക്">Sync</span></button>
+            <button type="button" class="icon-pill" onclick="lockConsole()" title="Lock Console">🔒</button>
           </div>
         </div>
+      </header>
 
-        <div class="card">
-          <h2 data-ml="✨ പുതിയ 1-ഫോൺ Serial Key ഉണ്ടാക്കുക" data-en="✨ Generate 1-Device Serial Key">✨ പുതിയ 1-ഫോൺ Serial Key ഉണ്ടാക്കുക</h2>
-          <div class="form-grid">
-            <div>
-              <label data-ml="കസ്റ്റമറുടെ പേര്" data-en="Customer Name">കസ്റ്റമറുടെ പേര്</label>
-              <input id="cName" placeholder="e.g. Raju Devarajan" />
-            </div>
-            <div>
-              <label data-ml="WhatsApp / ഫോൺ നമ്പർ" data-en="Phone / WhatsApp">WhatsApp / ഫോൺ നമ്പർ</label>
-              <input id="cPhone" type="tel" placeholder="e.g. 9895912569" />
-            </div>
-            <div>
-              <label data-ml="സ്ഥലം / Device ID / കുറിപ്പ്" data-en="Place / Device ID / Note">സ്ഥലം / Device ID / കുറിപ്പ്</label>
-              <input id="cNotes" placeholder="e.g. Alappuzha • BND-..." />
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <div>
-                <label data-ml="തുക (₹)" data-en="Price (₹)">തുക (₹)</label>
-                <input id="cPrice" type="number" value="399" />
+      <main class="workspace">
+
+        <!-- TAB 1: OVERVIEW & CREATE -->
+        <section id="tabOverview">
+          <div class="kpi-grid">
+            <div class="kpi hero">
+              <div class="kpi-top">
+                <div class="kpi-lbl" data-en="Active Revenue" data-ml="ആകെ വരുമാനം">Active Revenue</div>
+                <div class="kpi-ico">💰</div>
               </div>
-              <div>
-                <label data-ml="ദിവസം (0=Life)" data-en="Days (0=Life)">ദിവസം (0=Life)</label>
-                <input id="cDays" type="number" value="0" />
+              <div class="kpi-val" id="kpiRevenue">₹0</div>
+              <div class="kpi-sub" id="kpiActiveCount">0 active keys</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-top">
+                <div class="kpi-lbl" data-en="Installed Devices" data-ml="ഇൻസ്റ്റാൾ ചെയ്തവ">Installed Devices</div>
+                <div class="kpi-ico">📱</div>
+              </div>
+              <div class="kpi-val" id="kpiTrials">0</div>
+              <div class="kpi-sub" id="kpiBlocked">0 blocked</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-top">
+                <div class="kpi-lbl" data-en="Unused Keys" data-ml="Unused കീകൾ">Unused Keys</div>
+                <div class="kpi-ico">🔑</div>
+              </div>
+              <div class="kpi-val" id="kpiUnused">0</div>
+              <div class="kpi-sub" id="kpiRevoked" style="color:var(--muted);">0 revoked</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-top">
+                <div class="kpi-lbl" data-en="Total AI Scans" data-ml="ആകെ AI സ്കാൻ">Total AI Scans</div>
+                <div class="kpi-ico">🤖</div>
+              </div>
+              <div class="kpi-val" id="kpiScans">0</div>
+              <div class="kpi-sub" data-en="Across all devices" data-ml="എല്ലാ ഫോണുകളിലും">Across all devices</div>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <!-- Create Key Card -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 data-en="Generate 1-Device Serial Key" data-ml="പുതിയ 1-ഫോൺ Serial Key ഉണ്ടാക്കുക">Generate 1-Device Serial Key</h2>
+                  <p data-en="Default lifetime rate: ₹399 • Includes 100 AI scans" data-ml="വില: ₹399/- Lifetime • 100 AI സ്കാനുകൾ ഉൾപ്പെടെ">Default lifetime rate: ₹399 • Includes 100 AI scans</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div>
+                  <label data-en="Customer Name" data-ml="കസ്റ്റമറുടെ പേര്">Customer Name</label>
+                  <input id="cName" placeholder="e.g. Raju Devarajan" />
+                </div>
+                <div>
+                  <label data-en="Phone / WhatsApp" data-ml="ഫോൺ / WhatsApp">Phone / WhatsApp</label>
+                  <input id="cPhone" type="tel" placeholder="e.g. 9895912569" />
+                </div>
+                <div>
+                  <label data-en="Place / Device ID / Note" data-ml="സ്ഥലം / Device ID / കുറിപ്പ്">Place / Device ID / Note</label>
+                  <input id="cNotes" placeholder="e.g. Alappuzha • BND-XXXX-XXXX" />
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div>
+                    <label data-en="Price (₹)" data-ml="തുക (₹)">Price (₹)</label>
+                    <input id="cPrice" type="number" value="399" />
+                  </div>
+                  <div>
+                    <label data-en="Days (0=Life)" data-ml="ദിവസം (0=Life)">Days (0=Life)</label>
+                    <input id="cDays" type="number" value="0" />
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn" onclick="createKey()" data-en="Generate Serial Key" data-ml="Serial Code ഉണ്ടാക്കുക">Generate Serial Key</button>
+              <div id="createdOut"></div>
+            </div>
+
+            <!-- Plan & Quick Snapshot Card -->
+            <div style="display:flex; flex-direction:column;">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 data-en="Quick Summary &amp; Actions" data-ml="വേഗത്തിലുള്ള വിവരങ്ങൾ">Quick Summary &amp; Actions</h2>
+                    <p data-en="Live status of plans &amp; portal" data-ml="പ്ലാൻ വിവരങ്ങളും ലിങ്കുകളും">Live status of plans &amp; portal</p>
+                  </div>
+                </div>
+
+                <div class="quick-row">
+                  <div>
+                    <div class="qr-title" data-en="Lifetime License Plan" data-ml="Lifetime പ്ലാൻ">Lifetime License Plan</div>
+                    <div class="qr-sub">₹399/- • 100 AI scans • Trial: 10 scans (3 days)</div>
+                  </div>
+                  <span class="pill active">LIVE</span>
+                </div>
+
+                <div class="quick-row">
+                  <div>
+                    <div class="qr-title" data-en="Customer Report (CSV)" data-ml="കസ്റ്റമർ ലിസ്റ്റ് (CSV)">Customer Report (CSV)</div>
+                    <div class="qr-sub" data-en="Export all keys &amp; device records to Excel" data-ml="എല്ലാ ഫോണുകളുടെയും കീകളുടെയും CSV ഫയൽ">Export all keys &amp; device records to Excel</div>
+                  </div>
+                  <button type="button" class="sm-btn out" onclick="exportCsv()">⬇ CSV</button>
+                </div>
+
+                <div class="quick-row">
+                  <div>
+                    <div class="qr-title" data-en="Public Download Portal" data-ml="ഔദ്യോഗിക പോർട്ടൽ">Public Download Portal</div>
+                    <div class="qr-sub">bomego.github.io/bandham</div>
+                  </div>
+                  <a class="sm-btn teal" href="https://bomego.github.io/bandham/" target="_blank" rel="noopener">Open ↗</a>
+                </div>
+              </div>
+
+              <div class="card" style="margin-bottom:0;">
+                <div class="card-head" style="margin-bottom:10px;">
+                  <h2 data-en="Recent Devices" data-ml="അടുത്തിടെ വന്ന ഫോണുകൾ">Recent Devices</h2>
+                  <button type="button" class="sm-btn out" onclick="switchTab('Devices')" data-en="View all →" data-ml="എല്ലാം കാണുക →">View all →</button>
+                </div>
+                <div id="recentDevicesBox"></div>
               </div>
             </div>
           </div>
-          <button type="button" class="btn" onclick="createKey()" data-ml="✨ Serial Code ഉണ്ടാക്കുക" data-en="✨ Generate Serial Code">✨ Serial Code ഉണ്ടാക്കുക</button>
-          <div id="createdOut" style="margin-top:12px;"></div>
-        </div>
+        </section>
 
-        <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <div>
-            <div style="font-weight:700; font-size:0.92rem;" data-ml="📊 കസ്റ്റമർ ലിസ്റ്റ് Excel-ലേക്ക്" data-en="📊 Export Customer List">📊 കസ്റ്റമർ ലിസ്റ്റ് Excel-ലേക്ക്</div>
-            <div style="font-size:0.78rem; color:var(--muted);" data-ml="എല്ലാ ഫോണുകളുടെയും കീകളുടെയും CSV ഫയൽ" data-en="Download CSV report of all keys &amp; devices">എല്ലാ ഫോണുകളുടെയും കീകളുടെയും CSV ഫയൽ</div>
+        <!-- TAB 2: DEVICES & TRIALS -->
+        <section id="tabDevices" class="hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-en="Installed Devices &amp; Free Trials" data-ml="ഇൻസ്റ്റാൾ ചെയ്തവരും ട്രയൽ ഫോണുകളും">Installed Devices &amp; Free Trials</h2>
+                <p data-en="Track AI scan usage, extend trial days, or issue keys directly" data-ml="സ്കാൻ ഉപയോഗം പരിശോധിക്കാനും ട്രയൽ നീട്ടാനും കീ നൽകാനും">Track AI scan usage, extend trial days, or issue keys directly</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <div class="search-wrap">
+                <span class="s-ico">🔍</span>
+                <input id="trialSearch" oninput="applyFilters()" placeholder="Search name, phone, place, device ID..." />
+              </div>
+              <div class="chips">
+                <button type="button" class="chip active" onclick="setTrialFilter('all', this)">All</button>
+                <button type="button" class="chip" onclick="setTrialFilter('licensed', this)">Licensed</button>
+                <button type="button" class="chip" onclick="setTrialFilter('trial', this)">Trial</button>
+                <button type="button" class="chip" onclick="setTrialFilter('blocked', this)">Blocked</button>
+              </div>
+            </div>
           </div>
-          <button type="button" class="sm-btn out" onclick="exportCsv()">⬇ CSV</button>
-        </div>
-      </div>
 
-      <!-- Tab 2: Trials & Installed Devices -->
-      <div id="tabTrials" class="hidden">
-        <div class="card">
-          <h2 data-ml="📱 ഇൻസ്റ്റാൾ ചെയ്തവരും ട്രയൽ ഫോണുകളും" data-en="📱 Installed Phones &amp; Trials">📱 ഇൻസ്റ്റാൾ ചെയ്തവരും ട്രയൽ ഫോണുകളും</h2>
-          <input id="trialSearch" oninput="applyFilters()" placeholder="🔍 പേര്, ഫോൺ, സ്ഥലം, Device ID തിരയുക..." />
-        </div>
-        <div id="trialList" class="item-list"></div>
-      </div>
-
-      <!-- Tab 3: Issued Serial Keys -->
-      <div id="tabKeys" class="hidden">
-        <div class="card">
-          <h2 data-ml="🔑 നൽകിയ Serial Keys &amp; നിയന്ത്രണം" data-en="🔑 Issued Serial Keys &amp; Permissions">🔑 നൽകിയ Serial Keys &amp; നിയന്ത്രണം</h2>
-          <input id="licSearch" oninput="applyFilters()" placeholder="🔍 Key, പേര്, ഫോൺ തിരയുക..." />
-          <div class="chips">
-            <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
-            <button type="button" class="chip" onclick="setFilter('active', this)">Active</button>
-            <button type="button" class="chip" onclick="setFilter('unused', this)">Unused</button>
-            <button type="button" class="chip" onclick="setFilter('revoked', this)">Revoked</button>
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div class="table-wrap" id="trialTableWrap"></div>
           </div>
-        </div>
-        <div id="licList" class="item-list"></div>
-      </div>
+          <div class="mobile-list" id="trialList"></div>
+        </section>
 
-      <!-- Tab 4: Offline Key Generator & Phone Shortcut Tips -->
-      <div id="tabTools" class="hidden">
-        <div class="card">
-          <h2 data-ml="🛠️ ഓഫ്‌ലൈൻ Serial Key (Fallback)" data-en="🛠️ Offline Key Generator (Fallback)">🛠️ ഓഫ്‌ലൈൻ Serial Key (Fallback)</h2>
-          <label>Customer Device ID</label>
-          <input id="offDev" placeholder="BND-XXXX-XXXX" />
-          <label>Offline Master Secret (Optional)</label>
-          <input id="offSec" type="password" placeholder="Enter LICENSE_OFFLINE_SECRET" />
-          <button type="button" class="btn sec" onclick="genOfflineKey()" data-ml="🔑 ഓഫ്‌ലൈൻ കീ ഉണ്ടാക്കുക" data-en="🔑 Generate Offline Key">🔑 ഓഫ്‌ലൈൻ കീ ഉണ്ടാക്കുക</button>
-          <div id="offOut" style="margin-top:10px; font-size:0.9rem;"></div>
-        </div>
+        <!-- TAB 3: SERIAL KEYS -->
+        <section id="tabKeys" class="hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-en="Issued Serial Keys &amp; Permissions" data-ml="നൽകിയ Serial Keys &amp; നിയന്ത്രണം">Issued Serial Keys &amp; Permissions</h2>
+                <p data-en="Send WhatsApp activation messages, edit customer info, revoke or unbind" data-ml="WhatsApp മെസ്സേജ് അയയ്ക്കാം, വിവരങ്ങൾ തിരുത്താം, നിയന്ത്രിക്കാം">Send WhatsApp activation messages, edit customer info, revoke or unbind</p>
+              </div>
+              <button type="button" class="sm-btn gold" onclick="switchTab('Overview')" style="background:linear-gradient(135deg,var(--gold),var(--gold-dark));">+ New Key</button>
+            </div>
+            <div class="toolbar">
+              <div class="search-wrap">
+                <span class="s-ico">🔍</span>
+                <input id="licSearch" oninput="applyFilters()" placeholder="Search serial key, name, phone, device..." />
+              </div>
+              <div class="chips">
+                <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
+                <button type="button" class="chip" onclick="setFilter('active', this)">Active</button>
+                <button type="button" class="chip" onclick="setFilter('unused', this)">Unused</button>
+                <button type="button" class="chip" onclick="setFilter('revoked', this)">Revoked</button>
+              </div>
+            </div>
+          </div>
 
-        <div class="card">
-          <h2 data-ml="📲 ഫോണിൽ ഒരു App പോലെ സേവ് ചെയ്യാൻ" data-en="📲 Add to Phone Home Screen">📲 ഫോണിൽ ഒരു App പോലെ സേവ് ചെയ്യാൻ</h2>
-          <p style="font-size:0.86rem; color:var(--muted); margin:0;" data-ml="Chrome-ന്റെ മുകളിൽ വലതുവശത്തുള്ള ⋮ മെനുവിൽ തൊട്ട് 'Add to Home screen' അമർത്തിയാൽ BOMEGO Admin നിങ്ങളുടെ ഫോണിൽ ഒരു ആപ്പ് ഐക്കൺ പോലെ വരും!" data-en="Tap Chrome's ⋮ menu and select 'Add to Home screen' to pin BOMEGO Admin as an icon on your phone.">
-            Chrome-ന്റെ മുകളിൽ വലതുവശത്തുള്ള ⋮ മെനുവിൽ തൊട്ട് <strong>'Add to Home screen'</strong> അമർത്തിയാൽ <strong>BOMEGO Admin</strong> നിങ്ങളുടെ ഫോണിൽ ഒരു ആപ്പ് ഐക്കൺ പോലെ വരും!
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div class="table-wrap" id="licTableWrap"></div>
+          </div>
+          <div class="mobile-list" id="licList"></div>
+        </section>
 
-  <!-- Sticky Bottom Navigation Bar -->
+        <!-- TAB 4: TOOLS & EXPORT -->
+        <section id="tabTools" class="hidden">
+          <div class="overview-grid">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 data-en="Offline Serial Key Generator" data-ml="ഓഫ്‌ലൈൻ Serial Key (Fallback)">Offline Serial Key Generator</h2>
+                  <p data-en="Generate deterministic HMAC keys for offline emergencies" data-ml="ഓഫ്‌ലൈൻ ആക്ടിവേഷൻ കീ ഉണ്ടാക്കാം">Generate deterministic HMAC keys for offline emergencies</p>
+                </div>
+              </div>
+              <label>Customer Device ID</label>
+              <input id="offDev" placeholder="BND-XXXX-XXXX" />
+              <label>Offline Master Secret</label>
+              <input id="offSec" type="password" placeholder="Enter LICENSE_OFFLINE_SECRET" />
+              <button type="button" class="btn sec" onclick="genOfflineKey()" data-en="Generate Offline Key" data-ml="ഓഫ്‌ലൈൻ കീ ഉണ്ടാക്കുക">Generate Offline Key</button>
+              <div id="offOut" style="margin-top:12px; font-size:0.9rem;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 data-en="Reports &amp; Mobile Shortcut" data-ml="റിപ്പോർട്ടുകളും ഫോൺ ഷോർട്ട്കട്ടും">Reports &amp; Mobile Shortcut</h2>
+                  <p data-en="Keep admin tools one tap away on your phone or PC" data-ml="ഫോണിലും കമ്പ്യൂട്ടറിലും എളുപ്പത്തിൽ ഉപയോഗിക്കാം">Keep admin tools one tap away on your phone or PC</p>
+                </div>
+              </div>
+              <div class="quick-row">
+                <div>
+                  <div class="qr-title" data-en="Full Customer CSV Export" data-ml="പൂർണ്ണ CSV റിപ്പോർട്ട്">Full Customer CSV Export</div>
+                  <div class="qr-sub" data-en="Includes all licenses, devices &amp; scan counts" data-ml="എല്ലാ ലൈസൻസുകളും ഫോണുകളും സ്കാൻ എണ്ണവും">Includes all licenses, devices &amp; scan counts</div>
+                </div>
+                <button type="button" class="sm-btn" onclick="exportCsv()">⬇ Download</button>
+              </div>
+              <div style="margin-top:14px; font-size:0.84rem; color:var(--muted); background:var(--surface-soft); border:1px solid var(--border-soft); border-radius:12px; padding:13px;">
+                <strong style="color:var(--ink);" data-en="Tip — Install as an app on your phone:" data-ml="ടിപ്പ് — ഫോണിൽ ഒരു App പോലെ സേവ് ചെയ്യാൻ:">Tip — Install as an app on your phone:</strong><br/>
+                <span data-en="Open Chrome's ⋮ menu → tap 'Add to Home screen' to launch BOMEGO Admin like a native app." data-ml="Chrome-ന്റെ ⋮ മെനുവിൽ തൊട്ട് 'Add to Home screen' അമർത്തുക.">
+                  Open Chrome's ⋮ menu → tap 'Add to Home screen' to launch BOMEGO Admin like a native app.
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
   <nav id="bottomNav" class="bottom-nav hidden">
-    <button type="button" class="bnav-btn active" onclick="switchTab('Create', this)">
-      <span class="ico">✨</span>
-      <span data-ml="കീ &amp; വരുമാനം" data-en="Create">കീ &amp; വരുമാനം</span>
+    <button type="button" class="bnav-btn active" data-tab="Overview" onclick="switchTab('Overview')">
+      <span class="ico">📊</span>
+      <span data-en="Overview" data-ml="ഓവർവ്യൂ">Overview</span>
     </button>
-    <button type="button" class="bnav-btn" onclick="switchTab('Trials', this)">
+    <button type="button" class="bnav-btn" data-tab="Devices" onclick="switchTab('Devices')">
       <span class="ico">📱</span>
-      <span data-ml="ഫോണുകൾ" data-en="Devices">ഫോണുകൾ</span>
+      <span data-en="Devices" data-ml="ഫോണുകൾ">Devices</span>
     </button>
-    <button type="button" class="bnav-btn" onclick="switchTab('Keys', this)">
+    <button type="button" class="bnav-btn" data-tab="Keys" onclick="switchTab('Keys')">
       <span class="ico">🔑</span>
-      <span data-ml="കീകൾ" data-en="Keys">കീകൾ</span>
+      <span data-en="Keys" data-ml="കീകൾ">Keys</span>
     </button>
-    <button type="button" class="bnav-btn" onclick="switchTab('Tools', this)">
+    <button type="button" class="bnav-btn" data-tab="Tools" onclick="switchTab('Tools')">
       <span class="ico">🛠️</span>
-      <span data-ml="ടൂൾസ്" data-en="Tools">ടൂൾസ്</span>
+      <span data-en="Tools" data-ml="ടൂൾസ്">Tools</span>
     </button>
   </nav>
 
-  <!-- Edit Modal -->
-  <div id="editModal" class="modal-bg">
+  <!-- Edit Customer Modal -->
+  <div id="editModal" class="modal-bg" onclick="if(event.target===this) closeEdit();">
     <div class="modal-box">
-      <h3 id="editTitle">✏️ Edit Customer Details</h3>
+      <h3 id="editTitle">Edit Customer Details</h3>
       <input type="hidden" id="eKey" />
-      <label data-ml="കസ്റ്റമറുടെ പേര്" data-en="Customer Name">കസ്റ്റമറുടെ പേര്</label>
+      <label data-en="Customer Name" data-ml="കസ്റ്റമറുടെ പേര്">Customer Name</label>
       <input id="eName" />
-      <label data-ml="ഫോൺ നമ്പർ" data-en="Phone Number">ഫോൺ നമ്പർ</label>
+      <label data-en="Phone Number" data-ml="ഫോൺ നമ്പർ">Phone Number</label>
       <input id="ePhone" type="tel" />
-      <label data-ml="സ്ഥലം / കുറിപ്പ്" data-en="Place / Notes">സ്ഥലം / കുറിപ്പ്</label>
+      <label data-en="Place / Notes" data-ml="സ്ഥലം / കുറിപ്പ്">Place / Notes</label>
       <input id="eNotes" />
-      <label data-ml="തുക (₹)" data-en="Price (₹)">തുക (₹)</label>
+      <label data-en="Price (₹)" data-ml="തുക (₹)">Price (₹)</label>
       <input id="ePrice" type="number" />
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;">
         <button type="button" class="btn sec" style="margin-top:0;" onclick="closeEdit()">Cancel</button>
-        <button type="button" class="btn" style="margin-top:0;" onclick="saveEdit()">Save</button>
+        <button type="button" class="btn" style="margin-top:0;" onclick="saveEdit()">Save Changes</button>
       </div>
     </div>
   </div>
@@ -637,6 +1272,8 @@
   const bottomNav = document.getElementById('bottomNav');
   const loginErr = document.getElementById('loginErr');
   const onlineStatus = document.getElementById('onlineStatus');
+  const pageTitle = document.getElementById('pageTitle');
+  const toastEl = document.getElementById('toast');
 
   const cName = document.getElementById('cName');
   const cPhone = document.getElementById('cPhone');
@@ -645,17 +1282,30 @@
   const cDays = document.getElementById('cDays');
   const createdOut = document.getElementById('createdOut');
   const trialList = document.getElementById('trialList');
+  const trialTableWrap = document.getElementById('trialTableWrap');
   const licList = document.getElementById('licList');
+  const licTableWrap = document.getElementById('licTableWrap');
+  const recentDevicesBox = document.getElementById('recentDevicesBox');
   const trialSearch = document.getElementById('trialSearch');
   const licSearch = document.getElementById('licSearch');
   const offDev = document.getElementById('offDev');
   const offSec = document.getElementById('offSec');
   const offOut = document.getElementById('offOut');
 
-  let currentLang = 'ml';
+  let currentLang = 'en'; // Default language: English
+  let activeTab = 'Overview';
   let statusFilter = 'all';
+  let trialFilter = 'all';
   let cachedLicenses = [];
   let cachedTrials = [];
+  let toastTimer = null;
+
+  const TAB_TITLES = {
+    Overview: { en: 'Overview & Create', ml: 'ഓവർവ്യൂ & കീ' },
+    Devices:  { en: 'Devices & Trials',  ml: 'ഫോണുകൾ & ട്രയൽ' },
+    Keys:     { en: 'Serial Keys',       ml: 'Serial കീകൾ' },
+    Tools:    { en: 'Tools & Export',    ml: 'ടൂൾസ് & CSV' },
+  };
 
   function safeGet(k) { try { return window.localStorage.getItem(k) || ''; } catch (_) { return ''; } }
   function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} }
@@ -669,26 +1319,39 @@
     return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+  }
+
   function toggleSecret() {
     adminSec.type = adminSec.type === 'password' ? 'text' : 'password';
     document.getElementById('btnShowSec').textContent = adminSec.type === 'password' ? 'Show' : 'Hide';
   }
 
   function toggleLang() {
-    currentLang = currentLang === 'ml' ? 'en' : 'ml';
-    document.getElementById('btnLang').textContent = currentLang === 'ml' ? 'English' : 'മലയാളം';
-    document.querySelectorAll('[data-ml][data-en]').forEach(el => {
-      el.textContent = el.getAttribute(currentLang === 'ml' ? 'data-ml' : 'data-en');
+    currentLang = currentLang === 'en' ? 'ml' : 'en';
+    document.documentElement.lang = currentLang;
+    document.getElementById('btnLang').textContent = currentLang === 'en' ? 'മലയാളം' : 'English';
+    document.getElementById('sbLangLabel').textContent = currentLang === 'en' ? 'Switch to മലയാളം' : 'Switch to English';
+    document.querySelectorAll('[data-en][data-ml]').forEach(el => {
+      el.textContent = el.getAttribute(currentLang === 'en' ? 'data-en' : 'data-ml');
     });
+    pageTitle.textContent = TAB_TITLES[activeTab][currentLang];
     applyFilters();
   }
 
-  function switchTab(tabName, btn) {
-    ['Create', 'Trials', 'Keys', 'Tools'].forEach(t => {
+  function switchTab(tabName) {
+    activeTab = tabName;
+    ['Overview', 'Devices', 'Keys', 'Tools'].forEach(t => {
       document.getElementById('tab' + t).classList.toggle('hidden', t !== tabName);
     });
-    document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+    });
+    pageTitle.textContent = TAB_TITLES[tabName][currentLang];
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -697,8 +1360,6 @@
     adminSec.value = '';
     consoleView.classList.add('hidden');
     bottomNav.classList.add('hidden');
-    document.getElementById('btnRefresh').classList.add('hidden');
-    document.getElementById('btnLock').classList.add('hidden');
     loginView.classList.remove('hidden');
     loginErr.textContent = '';
   }
@@ -732,7 +1393,7 @@
     const url = sbUrl.value.trim().replace(/\/+$/, '');
     const anon = sbAnon.value.trim();
     const sec = adminSec.value.trim();
-    if (!url || !anon || !sec) throw new Error('Enter Admin Secret password.');
+    if (!url || !anon || !sec) throw new Error('Please enter your Admin Secret password.');
     safeSet('bnd_sb_url', url);
     safeSet('bnd_sb_anon', anon);
     if (rememberMe.checked) safeSet('bnd_admin_sec', sec);
@@ -758,23 +1419,19 @@
   async function saveAndLoad() {
     try {
       loginErr.textContent = '';
-      onlineStatus.textContent = currentLang === 'ml' ? 'ലോഡ് ചെയ്യുന്നു...' : 'Syncing...';
+      onlineStatus.textContent = 'Syncing...';
       const data = await callAdmin({ action: 'admin_list' });
       cachedLicenses = data.licenses || [];
       cachedTrials = data.trials || [];
       loginView.classList.add('hidden');
       consoleView.classList.remove('hidden');
       bottomNav.classList.remove('hidden');
-      document.getElementById('btnRefresh').classList.remove('hidden');
-      document.getElementById('btnLock').classList.remove('hidden');
       updateKpis();
       applyFilters();
-      onlineStatus.textContent = currentLang === 'ml'
-        ? `✅ സിങ്ക് ചെയ്തു: ${cachedLicenses.length} Keys • ${cachedTrials.length} ഫോണുകൾ`
-        : `✅ Synced: ${cachedLicenses.length} keys • ${cachedTrials.length} devices`;
+      onlineStatus.textContent = `Synced • ${cachedLicenses.length} keys • ${cachedTrials.length} devices`;
     } catch (e) {
-      loginErr.textContent = `❌ ${e.message}`;
-      onlineStatus.textContent = `❌ ${e.message}`;
+      loginErr.textContent = e.message;
+      onlineStatus.textContent = 'Sync error';
     }
   }
 
@@ -787,17 +1444,26 @@
     const scans = cachedTrials.reduce((sum, t) => sum + (Number(t.scans_used) || 0), 0);
 
     document.getElementById('kpiRevenue').textContent = `₹${revenue.toLocaleString('en-IN')}`;
-    document.getElementById('kpiActiveCount').textContent = `${active.length} Active Keys`;
+    document.getElementById('kpiActiveCount').textContent = `${active.length} active ${active.length === 1 ? 'key' : 'keys'}`;
     document.getElementById('kpiUnused').textContent = String(unused.length);
-    document.getElementById('kpiRevoked').textContent = `${revoked.length} Revoked`;
+    document.getElementById('kpiRevoked').textContent = `${revoked.length} revoked`;
     document.getElementById('kpiTrials').textContent = String(cachedTrials.length);
-    document.getElementById('kpiBlocked').textContent = `${blocked.length} Blocked`;
+    document.getElementById('kpiBlocked').textContent = `${blocked.length} blocked`;
     document.getElementById('kpiScans').textContent = String(scans);
+    document.getElementById('navCntDevices').textContent = String(cachedTrials.length);
+    document.getElementById('navCntKeys').textContent = String(cachedLicenses.length);
   }
 
   function setFilter(f, btn) {
     statusFilter = f;
-    document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+    btn.closest('.chips').querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilters();
+  }
+
+  function setTrialFilter(f, btn) {
+    trialFilter = f;
+    btn.closest('.chips').querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     applyFilters();
   }
@@ -808,8 +1474,9 @@
     cName.value = t.owner_name || '';
     cPhone.value = t.owner_phone || '';
     cNotes.value = [t.owner_address, t.device_model, `Device: ${t.device_id}`].filter(Boolean).join(' • ');
-    switchTab('Create', document.querySelectorAll('.bnav-btn')[0]);
+    switchTab('Overview');
     cName.focus();
+    showToast('Device details loaded into Create Key form');
   }
 
   async function createKey() {
@@ -828,34 +1495,38 @@
       const waUrl = buildWhatsAppUrl(key, name, phone);
       const waCodeUrl = buildWhatsAppCodeOnlyUrl(key, phone);
       createdOut.innerHTML = `
-        <div style="background:var(--mint-bg); border:1px solid var(--mint-border); border-radius:14px; padding:12px;">
-          <div style="font-size:0.85rem; margin-bottom:6px;">New Key: <span class="code">${esc(key)}</span> ${name ? `• <strong>${esc(name)}</strong>` : ''}</div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button type="button" class="sm-btn out" onclick="copyStr('${esc(key)}', this)">Copy</button>
-            <a href="${waUrl}" target="_blank" rel="noopener" class="sm-btn wa">📲 1. Send Msg</a>
-            <a href="${waCodeUrl}" target="_blank" rel="noopener" class="sm-btn teal">🔑 2. Code Only</a>
+        <div class="created-banner">
+          <div style="font-size:0.84rem; font-weight:700; color:var(--green); margin-bottom:6px;">
+            ✓ Serial key generated ${name ? `for ${esc(name)}` : ''}
+          </div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="code" style="font-size:0.95rem; padding:4px 10px;">${esc(key)}</span>
+            <button type="button" class="sm-btn out" onclick="copyStr('${esc(key)}')">Copy Key</button>
+            <a href="${waUrl}" target="_blank" rel="noopener" class="sm-btn wa">📲 Send Welcome Msg</a>
+            <a href="${waCodeUrl}" target="_blank" rel="noopener" class="sm-btn teal">🔑 Code Only</a>
           </div>
         </div>`;
+      showToast(`Created key ${key}`);
       await saveAndLoad();
     } catch (e) {
-      createdOut.innerHTML = `<div style="color:var(--danger);font-size:0.85rem;">❌ ${esc(e.message)}</div>`;
+      createdOut.innerHTML = `<div style="color:var(--danger);font-size:0.85rem;margin-top:10px;font-weight:600;">${esc(e.message)}</div>`;
     }
   }
 
-  function copyStr(str, btn) {
+  function copyStr(str) {
     navigator.clipboard.writeText(str);
-    const old = btn.textContent;
-    btn.textContent = 'Copied ✓';
-    setTimeout(() => { btn.textContent = old; }, 1400);
+    showToast(`Copied: ${str}`);
   }
 
   async function setLicStatus(serialKey, status) {
     await callAdmin({ action: 'admin_set_license_status', serialKey, status });
+    showToast(`Updated ${serialKey} → ${status.toUpperCase()}`);
     await saveAndLoad();
   }
 
   async function updTrial(deviceId, opts) {
     await callAdmin({ action: 'admin_update_trial', deviceId, ...opts });
+    showToast(`Updated device ${deviceId}`);
     await saveAndLoad();
   }
 
@@ -863,7 +1534,7 @@
     const lic = cachedLicenses.find(l => l.serial_key === serialKey);
     if (!lic) return;
     document.getElementById('eKey').value = lic.serial_key;
-    document.getElementById('editTitle').textContent = `✏️ Edit ${lic.serial_key}`;
+    document.getElementById('editTitle').textContent = `Edit ${lic.serial_key}`;
     document.getElementById('eName').value = lic.customer_name || '';
     document.getElementById('ePhone').value = lic.customer_phone || '';
     document.getElementById('eNotes').value = lic.notes || '';
@@ -883,57 +1554,223 @@
       priceInr: Number(document.getElementById('ePrice').value || 399),
     });
     closeEdit();
+    showToast('Customer details saved');
     await saveAndLoad();
+  }
+
+  function renderScanBar(used, limit) {
+    const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+    const cls = pct >= 100 ? 'full' : (pct >= 80 ? 'warn' : '');
+    return `
+      <div class="prog-wrap">
+        <div class="prog-bar"><div class="prog-fill ${cls}" style="width:${pct}%"></div></div>
+        <span class="prog-txt">${used}/${limit}</span>
+      </div>`;
+  }
+
+  function normDev(id) {
+    return String(id || '').trim().toUpperCase();
   }
 
   function applyFilters() {
     const trialByDev = {};
-    cachedTrials.forEach(t => { trialByDev[t.device_id] = t; });
+    cachedTrials.forEach(t => { trialByDev[normDev(t.device_id)] = t; });
+    const licenseByDev = {};
+    cachedLicenses.forEach(l => {
+      if (l.status === 'active' && l.bound_device_id) {
+        licenseByDev[normDev(l.bound_device_id)] = l;
+      }
+    });
 
+    // Recent devices snippet on Overview
+    const recent = [...cachedTrials].slice(0, 3);
+    recentDevicesBox.innerHTML = recent.length
+      ? recent.map(t => {
+          const activeLic = licenseByDev[normDev(t.device_id)];
+          const isLic = Boolean(activeLic);
+          const maxS = isLic ? (t.scan_limit || 100) : 10;
+          return `
+            <div class="quick-row">
+              <div style="min-width:0;">
+                <div class="qr-title">${esc(t.owner_name || t.device_id)}</div>
+                <div class="qr-sub">${esc(t.device_model || 'Android')} • v${esc(t.app_version || '1.0')} • ${Number(t.scans_used || 0)}/${maxS} scans</div>
+              </div>
+              <span class="pill ${t.status === 'blocked' ? 'blocked' : (isLic ? 'active' : 'trial')}">
+                ${t.status === 'blocked' ? 'Blocked' : (isLic ? 'Licensed' : 'Trial')}
+              </span>
+            </div>`;
+        }).join('')
+      : '<div class="empty-state" style="padding:18px;">No devices recorded yet.</div>';
+
+    // Devices & Trials filtering
     const tq = (trialSearch.value || '').trim().toLowerCase();
     const filteredTrials = cachedTrials.filter(t => {
+      const isLic = Boolean(licenseByDev[normDev(t.device_id)]);
+      if (trialFilter === 'licensed' && !isLic) return false;
+      if (trialFilter === 'trial' && (isLic || t.status === 'blocked')) return false;
+      if (trialFilter === 'blocked' && t.status !== 'blocked') return false;
       if (!tq) return true;
-      return [t.device_id, t.owner_name, t.owner_phone, t.owner_address, t.device_model, t.status]
+      return [t.device_id, t.owner_name, t.owner_phone, t.owner_address, t.device_model, t.status, licenseByDev[normDev(t.device_id)]?.serial_key]
         .join(' ').toLowerCase().includes(tq);
     });
 
+    // Desktop Devices Table
+    trialTableWrap.innerHTML = filteredTrials.length ? `
+      <table>
+        <thead>
+          <tr>
+            <th>Device &amp; Model</th>
+            <th>Customer</th>
+            <th>Status</th>
+            <th>AI Scans</th>
+            <th>Last Seen / Validity</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filteredTrials.map(t => {
+            const activeLic = licenseByDev[normDev(t.device_id)];
+            const isLic = Boolean(activeLic);
+            const used = Number(t.scans_used || 0);
+            const maxScans = isLic ? (t.scan_limit || 100) : 10;
+            const pillCls = t.status === 'blocked' ? 'blocked' : (isLic ? 'active' : 'trial');
+            const pillTxt = t.status === 'blocked' ? 'Blocked' : (isLic ? 'Licensed' : 'Trial');
+            return `
+              <tr>
+                <td>
+                  <span class="code">${esc(t.device_id)}</span>
+                  <div class="td-sub">${esc(t.device_model || 'Android')} • v${esc(t.app_version || '1.0')}</div>
+                  ${isLic ? `<div class="td-sub" style="color:var(--green);font-weight:700;">Key: ${esc(activeLic.serial_key)}</div>` : ''}
+                </td>
+                <td>
+                  <div class="td-name">${esc(t.owner_name || activeLic?.customer_name || '—')}</div>
+                  <div class="td-sub">
+                    ${(t.owner_phone || activeLic?.customer_phone) ? `<a class="phone-link" href="tel:${esc(t.owner_phone || activeLic.customer_phone)}">${esc(t.owner_phone || activeLic.customer_phone)}</a>` : 'No phone'}
+                    ${t.owner_address ? ` • ${esc(t.owner_address)}` : ''}
+                  </div>
+                </td>
+                <td><span class="pill ${pillCls}">${pillTxt}</span></td>
+                <td>${renderScanBar(used, maxScans)}</td>
+                <td>
+                  <div style="font-size:0.78rem; color:var(--ink-2);">${esc((t.last_seen_at || '').slice(0, 16).replace('T', ' ') || '—')}</div>
+                  <div class="td-sub">${isLic ? 'Lifetime Active' : `Exp: ${esc((t.trial_expires_at || '').slice(0, 10) || '—')}`}</div>
+                </td>
+                <td>
+                  <div class="td-actions">
+                    ${!isLic ? `<button type="button" class="sm-btn" onclick="prefillFromTrial('${esc(t.device_id)}')">Key</button>` : ''}
+                    ${!isLic ? `<button type="button" class="sm-btn out" onclick="updTrial('${esc(t.device_id)}', { addDays: 3 })">+3d</button>` : ''}
+                    ${t.status !== 'blocked'
+                      ? `<button type="button" class="sm-btn soft-danger" onclick="updTrial('${esc(t.device_id)}', { status: 'blocked' })">Block</button>`
+                      : `<button type="button" class="sm-btn teal" onclick="updTrial('${esc(t.device_id)}', { status: 'trial' })">Unblock</button>`}
+                  </div>
+                </td>
+              </tr>`;
+          }).join('')}
+        </tbody>
+      </table>` : '<div class="empty-state">No matching devices found.</div>';
+
+    // Mobile Devices Cards
     trialList.innerHTML = filteredTrials.map(t => {
-      const hasInfo = t.owner_name || t.owner_phone || t.owner_address;
-      const maxScans = cachedLicenses.some(l => l.bound_device_id === t.device_id && l.status === 'active') ? (t.scan_limit || 100) : 10;
+      const activeLic = licenseByDev[normDev(t.device_id)];
+      const isLic = Boolean(activeLic);
+      const used = Number(t.scans_used || 0);
+      const maxScans = isLic ? (t.scan_limit || 100) : 10;
+      const pillCls = t.status === 'blocked' ? 'blocked' : (isLic ? 'active' : 'trial');
+      const pillTxt = t.status === 'blocked' ? 'Blocked' : (isLic ? 'Licensed' : 'Trial');
       return `
         <div class="item-card">
           <div class="ic-top">
             <span class="code">${esc(t.device_id)}</span>
-            <span class="pill ${t.status === 'blocked' ? 'blocked' : 'trial'}">${esc(t.status)}</span>
+            <span class="pill ${pillCls}">${pillTxt}</span>
           </div>
-          <div class="ic-name">${esc(t.owner_name || (currentLang === 'ml' ? 'പേര് ചേർത്തിട്ടില്ല' : 'Profile not filled yet'))}</div>
+          <div class="ic-name">${esc(t.owner_name || activeLic?.customer_name || 'Profile not filled yet')}</div>
           <div class="ic-meta">
-            ${t.owner_phone ? `📞 <a href="tel:${esc(t.owner_phone)}">${esc(t.owner_phone)}</a><br/>` : ''}
-            ${hasInfo && t.owner_address ? `📍 ${esc(t.owner_address)}<br/>` : ''}
-            📱 ${esc(t.device_model || 'Android')} • v${esc(t.app_version || '1.0')} • 🤖 ${Number(t.scans_used || 0)}/${maxScans} scans
-            <br/>⏳ Exp: ${esc((t.trial_expires_at || '').slice(0, 10))} • Seen: ${esc((t.last_seen_at || '').slice(0, 16).replace('T', ' '))}
+            ${isLic ? `<strong style="color:var(--green);">🔑 Key: ${esc(activeLic.serial_key)} • Lifetime Active</strong><br/>` : ''}
+            ${(t.owner_phone || activeLic?.customer_phone) ? `📞 <a class="phone-link" href="tel:${esc(t.owner_phone || activeLic.customer_phone)}">${esc(t.owner_phone || activeLic.customer_phone)}</a><br/>` : ''}
+            ${t.owner_address ? `📍 ${esc(t.owner_address)}<br/>` : ''}
+            📱 ${esc(t.device_model || 'Android')} • v${esc(t.app_version || '1.0')}<br/>
+            ${isLic ? `Seen: ${esc((t.last_seen_at || '').slice(0, 16).replace('T', ' ') || '—')}` : `⏳ Exp: ${esc((t.trial_expires_at || '').slice(0, 10) || '—')} • Seen: ${esc((t.last_seen_at || '').slice(0, 16).replace('T', ' ') || '—')}`}
           </div>
+          <div style="margin-top:8px;">${renderScanBar(used, maxScans)}</div>
           <div class="ic-actions">
-            <button type="button" class="sm-btn blue" onclick="prefillFromTrial('${esc(t.device_id)}')">🔑 Make Key</button>
-            <button type="button" class="sm-btn out" onclick="updTrial('${esc(t.device_id)}', { addDays: 3 })">+3 Days</button>
+            ${!isLic ? `<button type="button" class="sm-btn" onclick="prefillFromTrial('${esc(t.device_id)}')">🔑 Make Key</button>` : ''}
+            ${!isLic ? `<button type="button" class="sm-btn out" onclick="updTrial('${esc(t.device_id)}', { addDays: 3 })">+3 Days</button>` : ''}
             ${t.status !== 'blocked'
-              ? `<button type="button" class="sm-btn danger" onclick="updTrial('${esc(t.device_id)}', { status: 'blocked' })">Block</button>`
+              ? `<button type="button" class="sm-btn soft-danger" onclick="updTrial('${esc(t.device_id)}', { status: 'blocked' })">Block</button>`
               : `<button type="button" class="sm-btn teal" onclick="updTrial('${esc(t.device_id)}', { status: 'trial' })">Unblock</button>`}
           </div>
         </div>`;
-    }).join('') || '<div class="card" style="color:var(--muted);font-size:0.86rem;">No matching devices.</div>';
+    }).join('') || '<div class="card empty-state">No matching devices found.</div>';
 
+    // Licenses filtering
     const lq = (licSearch.value || '').trim().toLowerCase();
     const filteredLicenses = cachedLicenses.filter(l => {
       if (statusFilter !== 'all' && l.status !== statusFilter) return false;
       if (!lq) return true;
-      const tr = l.bound_device_id ? trialByDev[l.bound_device_id] : null;
+      const tr = l.bound_device_id ? trialByDev[normDev(l.bound_device_id)] : null;
       return [l.serial_key, l.bound_device_id, l.customer_name, l.customer_phone, l.notes, tr?.owner_name, tr?.owner_phone, tr?.device_model]
         .join(' ').toLowerCase().includes(lq);
     });
 
+    // Desktop Licenses Table
+    licTableWrap.innerHTML = filteredLicenses.length ? `
+      <table>
+        <thead>
+          <tr>
+            <th>Serial Key</th>
+            <th>Customer</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Bound Device</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filteredLicenses.map(l => {
+            const tr = l.bound_device_id ? trialByDev[normDev(l.bound_device_id)] : null;
+            const dispName = l.customer_name || tr?.owner_name || '—';
+            const dispPhone = l.customer_phone || tr?.owner_phone || '';
+            const dispPlace = l.notes || [tr?.owner_address, tr?.device_model].filter(Boolean).join(' • ');
+            const cleanName = dispName === '—' ? '' : dispName;
+            const waUrl = buildWhatsAppUrl(l.serial_key, cleanName, dispPhone);
+            const waCodeUrl = buildWhatsAppCodeOnlyUrl(l.serial_key, dispPhone);
+            return `
+              <tr>
+                <td><span class="code">${esc(l.serial_key)}</span></td>
+                <td>
+                  <div class="td-name">${esc(dispName)}</div>
+                  <div class="td-sub">
+                    ${dispPhone ? `<a class="phone-link" href="tel:${esc(dispPhone)}">${esc(dispPhone)}</a>` : 'No phone'}
+                    ${dispPlace ? ` • ${esc(dispPlace)}` : ''}
+                  </div>
+                </td>
+                <td style="font-weight:700;">₹${Number(l.price_inr || 399)}</td>
+                <td><span class="pill ${esc(l.status)}">${esc(l.status)}</span></td>
+                <td>
+                  ${l.bound_device_id
+                    ? `<span class="code" style="font-size:0.77rem;">${esc(l.bound_device_id)}</span>`
+                    : '<span class="td-sub">Unbound</span>'}
+                </td>
+                <td>
+                  <div class="td-actions">
+                    <a href="${waUrl}" target="_blank" rel="noopener" class="sm-btn wa">Msg</a>
+                    <a href="${waCodeUrl}" target="_blank" rel="noopener" class="sm-btn teal">Code</a>
+                    <button type="button" class="sm-btn out" onclick="copyStr('${esc(l.serial_key)}')">Copy</button>
+                    <button type="button" class="sm-btn out" onclick="openEdit('${esc(l.serial_key)}')">Edit</button>
+                    ${l.status !== 'revoked'
+                      ? `<button type="button" class="sm-btn soft-danger" onclick="setLicStatus('${esc(l.serial_key)}','revoked')">Revoke</button>`
+                      : `<button type="button" class="sm-btn blue" onclick="setLicStatus('${esc(l.serial_key)}','active')">Enable</button>`}
+                    <button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','unused')">Unbind</button>
+                  </div>
+                </td>
+              </tr>`;
+          }).join('')}
+        </tbody>
+      </table>` : '<div class="empty-state">No matching serial keys found.</div>';
+
+    // Mobile Licenses Cards
     licList.innerHTML = filteredLicenses.map(l => {
-      const tr = l.bound_device_id ? trialByDev[l.bound_device_id] : null;
+      const tr = l.bound_device_id ? trialByDev[normDev(l.bound_device_id)] : null;
       const dispName = l.customer_name || tr?.owner_name || '—';
       const dispPhone = l.customer_phone || tr?.owner_phone || '';
       const dispPlace = l.notes || [tr?.owner_address, tr?.device_model].filter(Boolean).join(' • ');
@@ -948,27 +1785,27 @@
           </div>
           <div class="ic-name">${esc(dispName)} • ₹${Number(l.price_inr || 399)}</div>
           <div class="ic-meta">
-            ${dispPhone ? `📞 <a href="tel:${esc(dispPhone)}">${esc(dispPhone)}</a><br/>` : ''}
+            ${dispPhone ? `📞 <a class="phone-link" href="tel:${esc(dispPhone)}">${esc(dispPhone)}</a><br/>` : ''}
             ${dispPlace ? `${esc(dispPlace)}<br/>` : ''}
-            ${l.bound_device_id ? `🔗 Bound: <span class="code" style="font-size:0.78rem;">${esc(l.bound_device_id)}</span>` : '⏳ Not bound to a device yet'}
+            ${l.bound_device_id ? `🔗 Bound: <span class="code" style="font-size:0.75rem;">${esc(l.bound_device_id)}</span>` : '⏳ Not bound to a device yet'}
           </div>
           <div class="ic-actions">
             <a href="${waUrl}" target="_blank" rel="noopener" class="sm-btn wa">📲 Msg</a>
             <a href="${waCodeUrl}" target="_blank" rel="noopener" class="sm-btn teal">🔑 Code</a>
-            <button type="button" class="sm-btn out" onclick="copyStr('${esc(l.serial_key)}', this)">Copy</button>
-            <button type="button" class="sm-btn out" onclick="openEdit('${esc(l.serial_key)}')">✏️ Edit</button>
+            <button type="button" class="sm-btn out" onclick="copyStr('${esc(l.serial_key)}')">Copy</button>
+            <button type="button" class="sm-btn out" onclick="openEdit('${esc(l.serial_key)}')">Edit</button>
             ${l.status !== 'revoked'
-              ? `<button type="button" class="sm-btn danger" onclick="setLicStatus('${esc(l.serial_key)}','revoked')">Revoke</button>`
+              ? `<button type="button" class="sm-btn soft-danger" onclick="setLicStatus('${esc(l.serial_key)}','revoked')">Revoke</button>`
               : `<button type="button" class="sm-btn blue" onclick="setLicStatus('${esc(l.serial_key)}','active')">Enable</button>`}
             <button type="button" class="sm-btn out" onclick="setLicStatus('${esc(l.serial_key)}','unused')">Unbind</button>
           </div>
         </div>`;
-    }).join('') || '<div class="card" style="color:var(--muted);font-size:0.86rem;">No matching keys.</div>';
+    }).join('') || '<div class="card empty-state">No matching serial keys found.</div>';
   }
 
   function exportCsv() {
     if (!cachedLicenses.length && !cachedTrials.length) {
-      alert('Connect & Load data first!');
+      showToast('Please sync data first');
       return;
     }
     const rows = [['Type', 'SerialKey', 'Status', 'DeviceID', 'Name', 'Phone', 'PlaceOrModel', 'PriceINR', 'ScansUsed', 'Date']];
@@ -986,6 +1823,7 @@
     a.href = URL.createObjectURL(blob);
     a.download = `BANDHAM_Customers_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
+    showToast('CSV report downloaded');
   }
 
   async function genOfflineKey() {
@@ -998,7 +1836,8 @@
     const alpha = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let out = '';
     for (let i = 0; i < 8; i++) out += alpha[sig[i] % alpha.length];
-    offOut.innerHTML = `Offline Code: <span class="code">BND-${out.slice(0,4)}-${out.slice(4,8)}</span>`;
+    const code = `BND-${out.slice(0,4)}-${out.slice(4,8)}`;
+    offOut.innerHTML = `<div class="created-banner">Offline Code: <span class="code">${code}</span> <button type="button" class="sm-btn out" style="margin-left:8px;" onclick="copyStr('${code}')">Copy</button></div>`;
   }
 
   // Auto-load when admin secret was remembered on this device
